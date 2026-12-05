@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Volume2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, Play, Square } from 'lucide-react';
 import useVoice from '../../hooks/useVoice';
 import useWordCase from '../../hooks/useWordCase';
 import useChildSetting from '../../hooks/useChildSetting';
@@ -62,12 +62,15 @@ const PairLearnView = ({ items, holdIntro = false }) => {
   const shownSlots = useMemo(() => parseShownSlots(shownSlotsRaw), [shownSlotsRaw]);
   const [step, setStep] = useState(0);
   const [isCoolingDown, setIsCoolingDown] = useState(false);
+  const [isAutoplay, setIsAutoplay] = useState(false);
   const { speak } = useVoice();
   const { t } = useLocale();
   const caseClass = useWordCase();
   const prevStepRef = useRef(null);
   const isCoolingDownRef = useRef(false);
   const cooldownTimerRef = useRef(null);
+  // The latest word's speech, so autoplay can wait for it to finish
+  const speechEndRef = useRef(null);
 
   const totalSteps = displayItems.length * 2;
   const pairIndex = Math.floor(step / 2);
@@ -103,10 +106,45 @@ const PairLearnView = ({ items, holdIntro = false }) => {
     if (holdIntro) return;
     if (prevStepRef.current !== step) {
       const stepItem = displayItems[Math.floor(step / 2)];
-      speak(itemPart(wordSubject(stepItem, stepItem.pair[step % 2])));
+      speechEndRef.current = speak(itemPart(wordSubject(stepItem, stepItem.pair[step % 2])));
       prevStepRef.current = step;
     }
   }, [step, displayItems, speak, holdIntro]);
+
+  // Autoplay (same ▶ as the other lessons): a beat after each word is
+  // spoken, step to the next word — its opposite, then the next pair — and
+  // stop after the last one. Runs after the speech effect above, so the
+  // ref already holds this step's speech.
+  useEffect(() => {
+    if (!isAutoplay) return;
+    let advanceTimer;
+    let stepped = false;
+    const advance = () => {
+      if (stepped) return;
+      stepped = true;
+      clearTimeout(advanceTimer);
+      clearTimeout(fallbackTimer);
+      if (step >= totalSteps - 1) setIsAutoplay(false);
+      else setStep(step + 1);
+    };
+    Promise.resolve(speechEndRef.current).then(() => {
+      if (!stepped) advanceTimer = setTimeout(advance, 1500);
+    });
+    // In case the speech's end never arrives
+    const fallbackTimer = setTimeout(advance, 6000);
+    return () => {
+      stepped = true;
+      clearTimeout(advanceTimer);
+      clearTimeout(fallbackTimer);
+    };
+  }, [isAutoplay, step, totalSteps]);
+
+  // Play carries on with the NEXT word — the one on screen has already
+  // been heard. From the last word it wraps to the first.
+  const startAutoplay = () => {
+    setStep((prev) => (prev + 1) % totalSteps);
+    setIsAutoplay(true);
+  };
 
   // Warm the images the NEXT pair will show on arrival — its upcoming
   // slot is deterministic, so this predicts it without advancing anything
@@ -131,6 +169,7 @@ const PairLearnView = ({ items, holdIntro = false }) => {
 
   const goNext = useCallback(() => {
     if (isCoolingDownRef.current) return;
+    setIsAutoplay(false);
     setStep((prev) => (prev + 1) % totalSteps);
     startCooldown();
   }, [totalSteps, startCooldown]);
@@ -138,6 +177,7 @@ const PairLearnView = ({ items, holdIntro = false }) => {
   // Back is a correction, so it skips the cooldown that only exists to
   // stop forward mashing (same rule as ScrollView/LetterSoundsView).
   const goPrev = useCallback(() => {
+    setIsAutoplay(false);
     setStep((prev) => (prev - 1 + totalSteps) % totalSteps);
   }, [totalSteps]);
 
@@ -148,6 +188,7 @@ const PairLearnView = ({ items, holdIntro = false }) => {
 
   const handleCardTap = (tappedSide) => {
     const tappedStep = pairIndex * 2 + tappedSide;
+    setIsAutoplay(false);
     if (tappedStep === step) {
       speak(itemPart(activeSubject)); // same card: just say it again
     } else {
@@ -166,6 +207,7 @@ const PairLearnView = ({ items, holdIntro = false }) => {
         goPrev();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
+        setIsAutoplay(false);
         speak(itemPart(activeSubject));
       }
     };
@@ -224,10 +266,24 @@ const PairLearnView = ({ items, holdIntro = false }) => {
         {renderCard(1)}
       </div>
 
-      {/* Repeat word */}
-      <div className="absolute top-4 right-4">
+      {/* Autoplay + repeat word */}
+      <div className="absolute top-4 right-4 flex items-center gap-2">
         <button
-          onClick={() => speak(itemPart(activeSubject))}
+          onClick={() => (isAutoplay ? setIsAutoplay(false) : startAutoplay())}
+          className={`p-3 rounded-full transition-colors shadow ${
+            isAutoplay
+              ? 'bg-red-100 text-red-600 hover:bg-red-200'
+              : 'bg-green-100 text-green-600 hover:bg-green-200'
+          }`}
+          aria-label={isAutoplay ? 'Stop autoplay' : 'Start autoplay'}
+        >
+          {isAutoplay ? <Square size={24} /> : <Play size={24} />}
+        </button>
+        <button
+          onClick={() => {
+            setIsAutoplay(false);
+            speak(itemPart(activeSubject));
+          }}
           className="p-3 rounded-full bg-white/70 text-gray-600 hover:bg-white transition-colors shadow"
           aria-label={`Say ${activeWord} again`}
         >
@@ -270,7 +326,10 @@ const PairLearnView = ({ items, holdIntro = false }) => {
         {displayItems.map((item, idx) => (
           <button
             key={item.id}
-            onClick={() => setStep(idx * 2)}
+            onClick={() => {
+              setIsAutoplay(false);
+              setStep(idx * 2);
+            }}
             className="group w-6 h-6 flex items-center justify-center"
             aria-label={`Go to ${item.name}`}
           >
