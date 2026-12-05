@@ -163,11 +163,10 @@ const LetterSoundsView = () => {
 
   const startAutoplay = useCallback(() => {
     setIsAutoplay(true);
-    // Restart from A: the letter-change effect plays the clip; when already
-    // on A nothing changes, so kick the first clip off by hand
-    if (current.index === 0) playCurrent();
-    else goTo(() => 0);
-  }, [current.index, playCurrent, goTo]);
+    // Carry on with the NEXT letter — the one on screen has already been
+    // heard (Z wraps to A). The letter-change effect plays its clip.
+    goTo((i) => (i < letterSounds.length - 1 ? i + 1 : 0));
+  }, [goTo]);
 
   // Keyboard navigation
   useEffect(() => {

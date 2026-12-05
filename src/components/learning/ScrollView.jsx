@@ -156,13 +156,15 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
     setIsAutoplay(false);
   }, []);
 
+  // Play carries on with the NEXT slide — the one on screen has already
+  // been seen and heard. From the last slide it wraps to the first.
   const startAutoplay = useCallback(() => {
     resetFilm();
-    setCurrentIndex(0);
+    setCurrentIndex(currentIndex >= displayItems.length - 1 ? 0 : currentIndex + 1);
     setArrival((a) => a + 1);
     setIsAutoplay(true);
     hasInteracted.current = true;
-  }, [resetFilm]);
+  }, [resetFilm, currentIndex, displayItems.length]);
 
   // One autoplay step forward — after the spoken name, or after the film
   const autoAdvance = useCallback(() => {
