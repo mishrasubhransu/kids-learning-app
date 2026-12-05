@@ -316,12 +316,19 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
     }
   }, [displayItems.length, stopAutoplay, isRevealCategory, revealed, speakSpelling, filmStarted, filmState, resetFilm]);
 
+  // Asking to hear it again repeats whatever this step said: the spelling
+  // while a reveal word still stands alone, the word once its picture is up
+  const sayAgain = useCallback(() => {
+    if (isRevealCategory && !revealed) speakSpelling();
+    else speakCurrent();
+  }, [isRevealCategory, revealed, speakSpelling, speakCurrent]);
+
   // The speaker button: say the name again (a running film gives way)
   const handleSpeak = () => {
     stopAutoplay();
     hasInteracted.current = true;
     if (filmState !== 'idle') resetFilm();
-    speakCurrent();
+    sayAgain();
   };
 
   // Tapping the picture (or Space/Enter): a film item plays, pauses and
@@ -330,7 +337,7 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
     stopAutoplay();
     hasInteracted.current = true;
     if (!film) {
-      speakCurrent();
+      sayAgain();
     } else if (filmState === 'idle') {
       playFilm();
     } else {
@@ -339,7 +346,7 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
         state: filmState === 'playing' ? 'paused' : 'playing',
       });
     }
-  }, [stopAutoplay, film, filmState, speakCurrent, currentIndex, playFilm]);
+  }, [stopAutoplay, film, filmState, sayAgain, currentIndex, playFilm]);
 
   // Keyboard navigation — inert while the intro page is up (its own
   // listener turns those keys into "skip the intro")
