@@ -185,7 +185,7 @@ const Home = () => {
                   aria-pressed={letterCase === 'small'}
                   className={`${pillBase} ${pillPos}`}
                 >
-                  {letterCase === 'capital' ? 'ABC' : 'Aa'}
+                  {letterCase === 'capital' ? 'ABC' : 'abc'}
                 </button>
               ) : category.id === 'shapes' ? (
                 <div className={`${pillPos} flex items-center gap-2`}>

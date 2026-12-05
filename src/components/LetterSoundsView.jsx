@@ -236,10 +236,8 @@ const LetterSoundsView = () => {
             fontFamily: 'Arial, sans-serif',
           }}
         >
-          {letter.toUpperCase()}
-          {letterCase === 'small' && (
-            <span className="opacity-80 ml-3">{letter}</span>
-          )}
+          {/* Small mode is lowercase only — no capital beside it */}
+          {letterCase === 'small' ? letter : letter.toUpperCase()}
         </span>
 
         <img
@@ -255,7 +253,7 @@ const LetterSoundsView = () => {
         >
           <HighlightedWord
             letter={letter}
-            name={letterCase === 'capital' ? word.name.toUpperCase() : word.name}
+            name={letterCase === 'capital' ? word.name.toUpperCase() : word.name.toLowerCase()}
           />
         </span>
       </button>

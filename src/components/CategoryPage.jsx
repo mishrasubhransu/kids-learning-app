@@ -137,8 +137,8 @@ const CategoryPage = ({ category, backTo = '/home', catInfo }) => {
       : null;
   }, [category, locale, customWordKeys, shapeDim, shapeLook]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Alphabets follow the shared letterCase pill: 'small' pairs each capital
-  // with its lowercase ("Aa"), matching Letter Sounds. Only display changes —
+  // Alphabets follow the shared letterCase pill: 'small' shows the lowercase
+  // letter alone ("a") in every mode, tracing included. Only display changes —
   // speech, slugs and progress keep the stored capital.
   const [letterCase] = useChildSetting('letterCase', 'capital', {
     legacyKey: 'setting-letterCase',
@@ -150,7 +150,7 @@ const CategoryPage = ({ category, backTo = '/home', catInfo }) => {
     if (category === 'alphabets' && letterCase === 'small') {
       return resolvedItems.map((item) =>
         /^[A-Z]$/.test(item.display)
-          ? { ...item, display: item.display + item.display.toLowerCase() }
+          ? { ...item, display: item.display.toLowerCase() }
           : item
       );
     }

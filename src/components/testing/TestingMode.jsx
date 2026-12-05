@@ -299,6 +299,11 @@ const TestingMode = ({ items, category, difficulty, objectIcons, shapeColor, obj
   const choiceCell =
     items.length <= 10 ? '1.5rem' : items.length <= 20 ? '1.25rem' : '1rem';
 
+  // Alphabets name the letter as shown on the cards ("y" in small mode);
+  // other lessons keep the spoken name.
+  const answerLabel =
+    category === 'alphabets' ? correctAnswer?.display : correctAnswer?.name;
+
   const renderOption = (item) => {
     const isSelected = selectedAnswer === item.id;
     const isCorrectAnswer = item.id === correctAnswer?.id;
@@ -541,7 +546,7 @@ const TestingMode = ({ items, category, difficulty, objectIcons, shapeColor, obj
               return (
                 <>
                   {before}
-                  <span className={`text-blue-600 ${caseClass}`}>{correctAnswer?.name}</span>
+                  <span className={`text-blue-600 ${caseClass}`}>{answerLabel}</span>
                   {after}
                 </>
               );
@@ -570,7 +575,7 @@ const TestingMode = ({ items, category, difficulty, objectIcons, shapeColor, obj
           {isCorrect === true && <div className="text-4xl md:text-6xl">🎉</div>}
           {isCorrect === false && (
             <span className="text-xl text-orange-600 font-medium">
-              {t('test.tryAgain', { name: correctAnswer?.name })}
+              {t('test.tryAgain', { name: answerLabel })}
             </span>
           )}
         </div>
