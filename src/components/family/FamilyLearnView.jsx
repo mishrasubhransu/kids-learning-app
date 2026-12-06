@@ -132,13 +132,25 @@ const FamilyLearnView = ({ items, holdIntro = false }) => {
       if (holdIntro || e.repeat || ownedByFocusedControl(e)) return;
       if (e.key === 'ArrowRight') goNext();
       else if (e.key === 'ArrowLeft') goPrev();
-      else if (e.key === 'r' || e.key === 'R') {
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        // Up/Down: the same person in their next (or previous) photo
+        const count = current?.images?.length || 0;
+        if (count < 2) return;
+        e.preventDefault();
+        const from =
+          photoIdx === null
+            ? Math.max(0, current.images.indexOf(current.image))
+            : photoIdx % count;
+        const dir = e.key === 'ArrowDown' ? 1 : -1;
+        setPhotoIdx((from + dir + count) % count);
+        sayName(current);
+      } else if (e.key === 'r' || e.key === 'R') {
         if (current) sayName(current);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goNext, goPrev, sayName, current, holdIntro]);
+  }, [goNext, goPrev, sayName, current, photoIdx, holdIntro]);
 
   if (!current) return null;
 

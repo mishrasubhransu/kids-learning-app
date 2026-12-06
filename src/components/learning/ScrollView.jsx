@@ -12,7 +12,7 @@ import { SolidViewer } from '../ui/Solid3D';
 import useShortViewport from '../../hooks/useShortViewport';
 import ownedByFocusedControl from '../../utils/ownedByFocusedControl';
 import nextBgColor from '../../utils/nextBgColor';
-import { pickForArrival, recordShown } from '../../lib/variantHistory';
+import { pickForArrival, recordShown, variantList, withVariant } from '../../lib/variantHistory';
 import { track } from '../../lib/analytics';
 import { itemPart, spellPart, spelledPart } from '../../lib/voiceKeys';
 import { preloadVoiceClips, hasVoiceClip } from '../../lib/voice';
@@ -87,10 +87,14 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
   const currentItem = displayItems[currentIndex];
   // currentItem with this arrival's example resolved — media only; names
   // and speech don't depend on the pick
-  const shownItem = useMemo(
-    () => (arrival === 0 ? currentItem : pickForArrival(currentItem, `${mountId}:${arrival}`)),
-    [currentItem, arrival, mountId]
-  );
+  // Up/Down flip through the item's other examples (its `images` or
+  // `videos` list); the flip belongs to one arrival, so moving on and coming
+  // back starts from a fresh pick again
+  const [variantFlip, setVariantFlip] = useState({ arrival: -1, index: 0 });
+  const shownItem = useMemo(() => {
+    if (variantFlip.arrival === arrival) return withVariant(currentItem, variantFlip.index);
+    return arrival === 0 ? currentItem : pickForArrival(currentItem, `${mountId}:${arrival}`);
+  }, [currentItem, arrival, mountId, variantFlip]);
   useEffect(() => {
     if (shownItem) recordShown(shownItem);
   }, [shownItem]);
@@ -350,6 +354,19 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
     }
   }, [stopAutoplay, film, filmState, sayAgain, currentIndex, playFilm]);
 
+  // Up/Down: the same item, another of its pictures or clips — the name is
+  // said again with it. Items with a single example ignore the keys.
+  const examples = variantList(currentItem);
+  const stepVariant = useCallback((dir) => {
+    if (!examples || examples.length < 2) return false;
+    stopAutoplay();
+    hasInteracted.current = true;
+    const from = shownItem.variantIndex ?? 0;
+    setVariantFlip({ arrival, index: (from + dir + examples.length) % examples.length });
+    if (!isRevealCategory || revealed) speakCurrent();
+    return true;
+  }, [examples, stopAutoplay, shownItem, arrival, isRevealCategory, revealed, speakCurrent]);
+
   // Keyboard navigation — inert while the intro page is up (its own
   // listener turns those keys into "skip the intro")
   useEffect(() => {
@@ -359,6 +376,8 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
         goNext();
       } else if (e.key === 'ArrowLeft') {
         goPrev();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (stepVariant(e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         handleItemClick();
@@ -367,7 +386,7 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, handleItemClick, holdIntro]);
+  }, [goNext, goPrev, handleItemClick, stepVariant, holdIntro]);
 
   // Cleanup timers on unmount
   useEffect(() => {

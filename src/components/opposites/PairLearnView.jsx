@@ -186,6 +186,19 @@ const PairLearnView = ({ items, holdIntro = false }) => {
     return () => clearTimeout(cooldownTimerRef.current);
   }, []);
 
+  // Up/Down: the same pair in another of its example sets (cat or arrows,
+  // picture or video). Writes the per-child record, so the pair's rotation
+  // carries on from the set the child last saw.
+  const stepSlot = useCallback((dir) => {
+    const count = exampleSlotCount(currentItem);
+    if (count < 2) return false;
+    setIsAutoplay(false);
+    const next = (shownSlot(currentItem, shownSlots) + dir + count) % count;
+    setShownSlots(JSON.stringify({ ...shownSlots, [currentItem.id]: next }));
+    speak(itemPart(activeSubject));
+    return true;
+  }, [currentItem, shownSlots, setShownSlots, speak, activeSubject]);
+
   const handleCardTap = (tappedSide) => {
     const tappedStep = pairIndex * 2 + tappedSide;
     setIsAutoplay(false);
@@ -205,6 +218,8 @@ const PairLearnView = ({ items, holdIntro = false }) => {
         goNext();
       } else if (e.key === 'ArrowLeft') {
         goPrev();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (stepSlot(e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         setIsAutoplay(false);
@@ -213,7 +228,7 @@ const PairLearnView = ({ items, holdIntro = false }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, speak, activeSubject, holdIntro]);
+  }, [goNext, goPrev, stepSlot, speak, activeSubject, holdIntro]);
 
   const renderCard = (cardSide) => {
     const word = currentItem.pair[cardSide];

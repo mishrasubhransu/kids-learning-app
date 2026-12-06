@@ -168,6 +168,18 @@ const LetterSoundsView = () => {
     goTo((i) => (i < letterSounds.length - 1 ? i + 1 : 0));
   }, [goTo]);
 
+  // Up/Down: the same letter with another of its words (a: airplane,
+  // apple…). The letter-change effect plays the new word's clip.
+  const stepWord = useCallback((dir) => {
+    if (words.length < 2) return false;
+    setIsAutoplay(false);
+    setCurrent((prev) => ({
+      ...prev,
+      wordIdx: (prev.wordIdx + dir + words.length) % words.length,
+    }));
+    return true;
+  }, [words.length]);
+
   // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -176,6 +188,8 @@ const LetterSoundsView = () => {
         goNext();
       } else if (e.key === 'ArrowLeft') {
         goPrev();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (stepWord(e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
       } else if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
         playCurrent();
@@ -183,7 +197,7 @@ const LetterSoundsView = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goNext, goPrev, playCurrent]);
+  }, [goNext, goPrev, stepWord, playCurrent]);
 
   return (
     <div
