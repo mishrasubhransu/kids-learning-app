@@ -12,6 +12,13 @@ import { buildTrace, pointsAttr } from '../../lib/traceGeometry';
 //
 // All distances are in glyph units (a capital is 100 tall), so the tolerance
 // scales with the letter on screen.
+//
+// Hard mode (a Parent Zone switch) teaches one unbroken movement per stroke:
+// lifting the finger part-way sends that stroke's paint back to its start,
+// the finger has to stay near the grey road, and it has to move mostly
+// along the stroke — a sideways sweep with a little forward
+// drift paints nothing. Finished strokes are kept; lifting BETWEEN strokes
+// is how letters are written.
 const ROAD = 15; // stroke thickness
 const GRAB = 20; // finger lands this close to the green dot → it takes hold
 const REGRAB = 11; // finger slides back onto the dot after wandering off
@@ -24,10 +31,17 @@ const LOOKAHEAD = 16; // paint can only advance this far per check — no skippi
 const DEMO_SPEED = 75; // units per second for the "watch me" dot
 const DEMO_DELAY = 700;
 const PIP_VOLUME = 0.45; // 0–1; loudness of the progress pips
+const ALONG = 0.35; // cos of the widest angle a step may make with the stroke (~70°)
+// Hard mode
+const HARD_FOLLOW = 18; // how far off the line the finger may stray (the road is 15 wide)
+const HARD_ALONG = 0.75; // …moving within ~40° of the stroke's direction
+const HARD_END_GRACE = 6; // lifting this close to the end still finishes the stroke
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-const TraceBoard = ({ text, color, soundOn = true, onComplete }) => {
+const TraceBoard = ({ text, color, soundOn = true, hard = false, onComplete }) => {
+  const follow = hard ? HARD_FOLLOW : FOLLOW;
+  const alongMin = hard ? HARD_ALONG : ALONG;
   const { strokes, viewBox } = useMemo(() => buildTrace(text), [text]);
   // Progress: strokes before `si` are finished, `head` is the last painted
   // point of stroke `si`. Mirrored in a ref for the pointer handlers.
@@ -174,7 +188,7 @@ const TraceBoard = ({ text, color, soundOn = true, onComplete }) => {
         best = j;
       }
     }
-    if (bestDist > FOLLOW || best === head) return;
+    if (bestDist > follow || best === head) return;
     if (!move) return;
     // Checked against the stroke's direction where the finger is heading
     // AND where the paint is — at a sharp corner (V, W, Z) only one agrees
@@ -185,7 +199,7 @@ const TraceBoard = ({ text, color, soundOn = true, onComplete }) => {
       cos(headPt, s.points[Math.min(head + 2, s.points.length - 1)]),
       cos(s.points[best - 1], s.points[best])
     );
-    if (along < 0.35) return;
+    if (along < alongMin) return;
     head = best;
     // Close enough to the end counts — a toddler lifts a little early
     if (s.length - s.cum[head] <= 3) commit({ si: si + 1, head: 0 });
@@ -193,6 +207,20 @@ const TraceBoard = ({ text, color, soundOn = true, onComplete }) => {
   };
 
   const release = () => {
+    // Hard mode: the stroke has to be one unbroken movement. Lifting part-way
+    // sends the paint back to the stroke's start (a toddler's slightly early
+    // lift right at the end still counts as finished).
+    if (hard) {
+      const { si, head } = progressRef.current;
+      const s = strokes[si];
+      if (s && head > 0) {
+        if (s.length - s.cum[head] <= HARD_END_GRACE) commit({ si: si + 1, head: 0 });
+        else {
+          commit({ si, head: 0 });
+          pip(220, true);
+        }
+      }
+    }
     clearTimeout(dwellRef.current);
     dwellRef.current = null;
     pointerRef.current = null;

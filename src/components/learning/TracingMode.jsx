@@ -28,6 +28,8 @@ const TracingMode = ({ items, category }) => {
   const { playPositive } = useAudioFeedback();
   const { activeChild } = useChildProfile();
   const soundOn = activeChild?.settings?.soundEffects !== false;
+  // Parent Zone "Hard tracing": no lifting mid-stroke, stay on the line
+  const hardTrace = activeChild?.settings?.traceHard === true;
 
   const currentItem = items[currentIndex];
   const displayText = currentItem.display || currentItem.name;
@@ -40,9 +42,9 @@ const TracingMode = ({ items, category }) => {
   // has been followed from its start dot to its end, in order.
   const handleComplete = useCallback(() => {
     setCompleted(true);
-    track('trace_complete', { category, item: currentItem.name });
+    track('trace_complete', { category, item: currentItem.name, hard: hardTrace });
     playPositive(1);
-  }, [category, currentItem, playPositive]);
+  }, [category, currentItem, playPositive, hardTrace]);
 
   const handleRestart = () => {
     setCompleted(false);
@@ -132,6 +134,7 @@ const TracingMode = ({ items, category }) => {
           text={displayText}
           color={brushColor}
           soundOn={soundOn}
+          hard={hardTrace}
           onComplete={handleComplete}
         />
         {completed && (
