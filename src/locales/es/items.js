@@ -674,4 +674,16 @@ export default {
   leather: { name: 'Cuero', ref: 'el cuero' },
   cardboard: { name: 'Cartón', ref: 'el cartón' },
   wax: { name: 'Cera', ref: 'la cera' },
+  // Sports (Football = soccer → fútbol)
+  cricket: { name: 'Críquet', ref: 'el críquet' },
+  football: { name: 'Fútbol', ref: 'el fútbol' },
+  'american-football': { name: 'Fútbol americano', ref: 'el fútbol americano' },
+  basketball: { name: 'Baloncesto', ref: 'el baloncesto' },
+  tennis: { name: 'Tenis', ref: 'el tenis' },
+  badminton: { name: 'Bádminton', ref: 'el bádminton' },
+  hockey: { name: 'Hockey', ref: 'el hockey' },
+  volleyball: { name: 'Voleibol', ref: 'el voleibol' },
+  'table-tennis': { name: 'Tenis de mesa', ref: 'el tenis de mesa' },
+  baseball: { name: 'Béisbol', ref: 'el béisbol' },
+  golf: { name: 'Golf', ref: 'el golf' },
 };

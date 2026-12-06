@@ -61,6 +61,7 @@ export default {
   'cat.concepts.garden': 'Garden',
   'cat.concepts.monuments': 'Monuments',
   'cat.concepts.materials': 'Materials',
+  'cat.concepts.sports': 'Sports',
   'cat.concepts.indian-food': 'Indian Food',
 
   // Category page chrome

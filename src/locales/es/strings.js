@@ -56,6 +56,7 @@ export default {
   'cat.concepts.garden': 'Jardín',
   'cat.concepts.monuments': 'Monumentos',
   'cat.concepts.materials': 'Materiales',
+  'cat.concepts.sports': 'Deportes',
 
   // Category page chrome
   'mode.scroll': 'Deslizar',

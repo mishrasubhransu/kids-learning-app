@@ -658,4 +658,16 @@ export default {
   leather: { name: '皮革' },
   cardboard: { name: '纸板' },
   wax: { name: '蜡' },
+  // Sports (Football = soccer → 足球)
+  cricket: { name: '板球' },
+  football: { name: '足球' },
+  'american-football': { name: '美式足球' },
+  basketball: { name: '篮球' },
+  tennis: { name: '网球' },
+  badminton: { name: '羽毛球' },
+  hockey: { name: '曲棍球' },
+  volleyball: { name: '排球' },
+  'table-tennis': { name: '乒乓球' },
+  baseball: { name: '棒球' },
+  golf: { name: '高尔夫球' },
 };

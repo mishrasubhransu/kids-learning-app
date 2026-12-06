@@ -15,6 +15,8 @@
  * Options:
  *   --dry              List counts/chars only, no API calls
  *   --only <prefix>    Restrict to keys starting with prefix (e.g. lines/)
+ *   --match <regex>    Restrict to keys matching a regex (e.g. one lesson's
+ *                      slugs: '/(cricket|golf)$')
  *   --limit <n>        Stop after n generated clips
  *   --force            Regenerate even when the text hash matches
  *   --prune            Delete bucket+manifest clips no longer in the catalog
@@ -221,6 +223,8 @@ async function main() {
   const force = process.argv.includes('--force');
   const prune = process.argv.includes('--prune');
   const only = getArg('only', null);
+  const match = getArg('match', null);
+  const matchRe = match ? new RegExp(match) : null;
   const limit = Number(getArg('limit', Infinity));
   const concurrency = Number(getArg('concurrency', 2));
   const voiceId = getArg('voice', DEFAULT_VOICE_ID);
@@ -245,7 +249,9 @@ async function main() {
   const isSpelled = (key) => key.startsWith('spelled/');
   const spelledSettings = { ...settings, style: 0, speed: 1 };
 
-  const catalog = buildCatalog().filter((c) => !only || c.key.startsWith(only));
+  const catalog = buildCatalog().filter(
+    (c) => (!only || c.key.startsWith(only)) && (!matchRe || matchRe.test(c.key))
+  );
   const manifest = JSON.parse(await readFile(MANIFEST_PATH, 'utf8'));
   manifest.clips = manifest.clips || {};
 

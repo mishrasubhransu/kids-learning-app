@@ -326,6 +326,28 @@ STYLE_PROMPTS = {
         "Plain, softly blurred neutral background with nothing else in the picture. "
         "No brand logos, no text, no labels, no watermarks. Square 1:1 composition."
     ),
+    # Sports (concepts/sports): a toddler must tell the games apart at a
+    # glance, so every shot keeps the sport's signature thing in view — the
+    # ball, bat, racket, net, hoop or goal — and never crowds the frame.
+    "sports": (
+        "A beautiful, high-quality photograph of {subject}. "
+        "Photorealistic sports photography, bright natural light, sharp focus, vivid colors. "
+        "The sport is instantly recognizable at a glance: its ball and equipment are clearly visible "
+        "and not hidden behind players. Uncluttered frame with a softly blurred background. "
+        "Plain uniforms with no brand logos, no team names, no writing; no text, no scoreboards, "
+        "no labels, no watermarks anywhere. Square 1:1 composition."
+    ),
+    # Sports venues (4th look, same public/concepts/sports folder): pulled
+    # way back so the child sees WHERE the game happens — the whole field,
+    # court, hall or course and its surroundings, a game going on in it.
+    "sports-venue": (
+        "A beautiful, high-quality wide-angle photograph of {subject}. "
+        "Photorealistic, bright natural light, vivid colors. Zoomed far out: the whole playing area "
+        "and its surroundings fill the frame, so it is instantly clear where this sport is played. "
+        "Players are small but visible, in the middle of a game. "
+        "No brand logos, no advertising boards with writing, no team names, no text, no scoreboards "
+        "with writing, no labels, no watermarks anywhere. Square 1:1 composition."
+    ),
     # My Day / daily routine (concepts/routine): ONE recurring family — the
     # same toddler boy and the same dad — so the only thing changing between
     # pictures is the moment of the day (same-subject storytelling, like the
@@ -1151,6 +1173,59 @@ ITEMS = {
         "wax-2": "a lit white wax candle with melted wax dripping down its side",
         "wax-3": "a handful of colorful wax crayons, some with their paper wrappers",
     },
+    # Sports — two players-in-action shots (base, -2) and one equipment
+    # still life (-3) so the kit links to the game; the wide venue shot (-4)
+    # is under "sports-venue". Lookalike
+    # pairs carry their tell: cricket's stumps vs baseball's glove and
+    # diamond.
+    "sports": {
+        "cricket": "a cricket batsman in white clothes and a helmet hitting the red ball with a wooden cricket bat, the three wooden stumps right behind him, on a green cricket ground in India",
+        "cricket-2": "a bowler in white clothes running in and bowling a red cricket ball toward a batsman standing at the far stumps, on a green cricket pitch, seen from behind the bowler",
+        "cricket-3": "a wooden cricket bat, a red leather cricket ball and three wooden stumps with bails on top, standing on green grass",
+        "football": "a soccer player in a bright jersey kicking a black-and-white soccer ball on green grass, the ball in mid-air near his foot",
+        "football-2": "a soccer ball flying into the net of a goal past a diving goalkeeper in gloves, on a green soccer field",
+        "football-3": "a classic black-and-white soccer ball resting on green grass in front of a white goal with a net",
+        "american-football": "an American football player in a shiny helmet and shoulder pads running with a brown oval American football tucked under his arm, on a green field with white yard lines",
+        "american-football-2": "an American football quarterback in a helmet and shoulder pads throwing the brown oval football, the ball spiraling through the air",
+        "american-football-3": "a brown leather American football with white laces lying on green grass next to a shiny football helmet",
+        "basketball": "a basketball player jumping up and dunking an orange basketball through the hoop and net, on an indoor wooden court",
+        "basketball-2": "a basketball player bouncing an orange basketball while dribbling down a wooden court, the hoop in the background",
+        "basketball-3": "an orange basketball sitting on a shiny wooden court floor right under a basketball hoop with a white net",
+        "tennis": "a tennis player swinging a racket to hit a bright yellow tennis ball on a green hard court, the net behind her",
+        "tennis-2": "a tennis player tossing a yellow tennis ball high in the air, about to serve, on a red clay tennis court",
+        "tennis-3": "a tennis racket and three bright yellow tennis balls lying on a green tennis court beside the white line",
+        "badminton": "a badminton player jumping to smash a white feathered shuttlecock with a light racket over a high net, in an indoor court",
+        "badminton-2": "two children playing badminton in a garden, a white shuttlecock flying in the air between their rackets over a net",
+        "badminton-3": "two badminton rackets crossed with a white feathered shuttlecock resting on them, on a green court floor",
+        "hockey": "a field hockey player hitting a small white ball with a curved hockey stick on a blue artificial turf pitch",
+        "hockey-2": "a field hockey goalkeeper in big padded gear blocking a white ball in front of the goal net, on blue turf",
+        "hockey-3": "two curved wooden field hockey sticks and a small white hockey ball lying on green turf",
+        "volleyball": "a volleyball player jumping high to spike a white-and-yellow volleyball over the net, indoors",
+        "volleyball-2": "friends playing beach volleyball on sand, one player bumping the ball up with both arms, a net in front",
+        "volleyball-3": "a white, yellow and blue volleyball resting on the floor right under a volleyball net",
+        "table-tennis": "a table tennis player hitting a small white ball with a red paddle across a blue table tennis table with a little net",
+        "table-tennis-2": "two children playing table tennis, the small white ball bouncing on the blue table between them",
+        "table-tennis-3": "two red table tennis paddles and a small white ball on a blue table tennis table beside the low net",
+        "baseball": "a baseball batter in a helmet swinging a wooden baseball bat at a white baseball, a catcher crouching behind him with a big mitt",
+        "baseball-2": "a baseball pitcher on a dirt mound throwing a white baseball, wearing a leather glove, a baseball diamond behind him",
+        "baseball-3": "a white baseball with red stitches resting in a brown leather baseball glove next to a wooden baseball bat, on grass",
+        "golf": "a golfer swinging a golf club, the small white golf ball just flying off the tee, on a sunny green golf course",
+        "golf-2": "a white golf ball at the edge of the hole on a smooth putting green, a short flagstick standing in the hole with a bright red flag at its top, the whole flag and pole inside the frame, seen from a few steps away",
+        "golf-3": "a golf club and a white golf ball sitting on a wooden tee, on short green grass",
+    },
+    "sports-venue": {
+        "cricket-4": "a big cricket stadium in India seen from high in the stands: a huge round green ground, the light brown pitch strip in the middle with stumps at each end, players in white spread out across the field, crowds in the stands all around",
+        "football-4": "a soccer stadium seen from high in the stands: the whole rectangular green pitch with white lines, a goal with a net at each end, two teams in different colored jerseys playing, crowds all around",
+        "american-football-4": "an American football stadium seen from high in the stands: the whole green field striped with white yard lines, colored end zones and tall yellow goal posts at both ends, two teams in helmets lined up facing each other, crowds all around",
+        "basketball-4": "an indoor basketball arena seen from high in the seats: the whole shiny wooden court with painted lines, a hoop at each end, two teams playing, rows of seats with spectators under bright lights",
+        "tennis-4": "a tennis stadium seen from high up behind one end: the whole green hard court with white lines and the net across the middle, one player at each end, a few ball kids, stands with spectators around the court",
+        "badminton-4": "a big indoor sports hall with several green badminton courts side by side, each with a high white net, players in the middle of games on every court, bright hall lights",
+        "hockey-4": "a field hockey stadium seen from high in the stands: the whole blue turf pitch with white lines, a goal with a net at each end, two teams with hockey sticks playing, stands around",
+        "volleyball-4": "an indoor volleyball arena seen from high in the seats: the whole court with the tall net across the middle, a team of players on each side, rows of seats with spectators",
+        "table-tennis-4": "a bright table tennis club room seen from one corner: several blue table tennis tables in a row, each with a little net, players hitting the ball across them, low barriers between the tables, big windows",
+        "baseball-4": "a baseball stadium seen from high behind home plate: the brown dirt diamond with white bases, the pitcher on the mound in the middle, green outfield grass reaching to a far wall, players in their positions, crowds in the stands",
+        "golf-4": "a wide view of a sunny golf course: a long green fairway leading to a round putting green with a red flag, a white sand bunker and a small blue pond, trees all around, a golfer small in the distance",
+    },
     # My Day — ordered morning-to-night. Pajamas before Get Dressed and after
     # Play Time; the yellow t-shirt for the whole day between.
     "routine": {
@@ -1183,6 +1258,7 @@ OUTPUT_BASE = os.path.join(PROJECT_ROOT, "public", "concepts")
 OUTPUT_DIRS = {
     "emotions": os.path.join(PROJECT_ROOT, "public", "concepts", "emotions"),
     "emotions-real": os.path.join(PROJECT_ROOT, "public", "concepts", "emotions", "real"),
+    "sports-venue": os.path.join(PROJECT_ROOT, "public", "concepts", "sports"),
     "opposites": os.path.join(PROJECT_ROOT, "public", "opposites"),
     "opposites-scenes": os.path.join(PROJECT_ROOT, "public", "opposites", "scenes"),
     "letter-sounds": os.path.join(PROJECT_ROOT, "public", "phonics", "letters"),

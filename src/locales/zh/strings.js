@@ -52,6 +52,7 @@ export default {
   'cat.concepts.garden': '花园',
   'cat.concepts.monuments': '名胜古迹',
   'cat.concepts.materials': '材料',
+  'cat.concepts.sports': '体育运动',
 
   // Category page chrome
   'mode.scroll': '滑动',

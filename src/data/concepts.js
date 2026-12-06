@@ -45,6 +45,7 @@ export const conceptCategories = [
   { id: 'buildings', name: 'Buildings', emoji: '🏢', color: 'bg-stone-500', hoverColor: 'hover:bg-stone-600' },
   { id: 'garden', name: 'Garden', emoji: '🌱', color: 'bg-lime-600', hoverColor: 'hover:bg-lime-700' },
   { id: 'materials', name: 'Materials', emoji: '🧱', color: 'bg-amber-700', hoverColor: 'hover:bg-amber-800' },
+  { id: 'sports', name: 'Sports', emoji: '⚽', color: 'bg-emerald-600', hoverColor: 'hover:bg-emerald-700' },
   { id: 'monuments', name: 'Monuments', emoji: '🗽', color: 'bg-amber-600', hoverColor: 'hover:bg-amber-700' },
   { id: 'routine', name: 'Routine', emoji: '🌞', color: 'bg-orange-400', hoverColor: 'hover:bg-orange-500' },
   // Region-specific lesson: audio plays in a FIXED language the parent picks
@@ -572,6 +573,25 @@ export const conceptItems = {
     { id: 11, name: 'Leather', images: ['/concepts/materials/leather.webp', '/concepts/materials/leather-2.webp', '/concepts/materials/leather-3.webp'] },
     { id: 12, name: 'Cardboard', images: ['/concepts/materials/cardboard.webp', '/concepts/materials/cardboard-2.webp', '/concepts/materials/cardboard-3.webp'] },
     { id: 13, name: 'Wax', images: ['/concepts/materials/wax.webp', '/concepts/materials/wax-2.webp', '/concepts/materials/wax-3.webp'] },
+  ],
+  // Games played against someone, mostly with a ball. Four looks per
+  // sport: two in-action shots, an equipment still life (-3) so the kit
+  // links to the game, and a wide venue shot (-4) showing where it's played.
+  // Football means soccer (British/Indian English, like Aeroplane);
+  // American Football is its own item. Racing and throwing
+  // events (javelin, shot put, running) are for a separate Athletics lesson.
+  sports: [
+    { id: 0, name: 'Cricket', images: ['/concepts/sports/cricket.webp', '/concepts/sports/cricket-2.webp', '/concepts/sports/cricket-3.webp', '/concepts/sports/cricket-4.webp'] },
+    { id: 1, name: 'Football', images: ['/concepts/sports/football.webp', '/concepts/sports/football-2.webp', '/concepts/sports/football-3.webp', '/concepts/sports/football-4.webp'] },
+    { id: 2, name: 'American Football', images: ['/concepts/sports/american-football.webp', '/concepts/sports/american-football-2.webp', '/concepts/sports/american-football-3.webp', '/concepts/sports/american-football-4.webp'] },
+    { id: 3, name: 'Basketball', images: ['/concepts/sports/basketball.webp', '/concepts/sports/basketball-2.webp', '/concepts/sports/basketball-3.webp', '/concepts/sports/basketball-4.webp'] },
+    { id: 4, name: 'Tennis', images: ['/concepts/sports/tennis.webp', '/concepts/sports/tennis-2.webp', '/concepts/sports/tennis-3.webp', '/concepts/sports/tennis-4.webp'] },
+    { id: 5, name: 'Badminton', images: ['/concepts/sports/badminton.webp', '/concepts/sports/badminton-2.webp', '/concepts/sports/badminton-3.webp', '/concepts/sports/badminton-4.webp'] },
+    { id: 6, name: 'Hockey', images: ['/concepts/sports/hockey.webp', '/concepts/sports/hockey-2.webp', '/concepts/sports/hockey-3.webp', '/concepts/sports/hockey-4.webp'] },
+    { id: 7, name: 'Volleyball', images: ['/concepts/sports/volleyball.webp', '/concepts/sports/volleyball-2.webp', '/concepts/sports/volleyball-3.webp', '/concepts/sports/volleyball-4.webp'] },
+    { id: 8, name: 'Table Tennis', images: ['/concepts/sports/table-tennis.webp', '/concepts/sports/table-tennis-2.webp', '/concepts/sports/table-tennis-3.webp', '/concepts/sports/table-tennis-4.webp'] },
+    { id: 9, name: 'Baseball', images: ['/concepts/sports/baseball.webp', '/concepts/sports/baseball-2.webp', '/concepts/sports/baseball-3.webp', '/concepts/sports/baseball-4.webp'] },
+    { id: 10, name: 'Golf', images: ['/concepts/sports/golf.webp', '/concepts/sports/golf-2.webp', '/concepts/sports/golf-3.webp', '/concepts/sports/golf-4.webp'] },
   ],
   // Famous landmarks around the world. Real photos from Wikimedia Commons
   // (not generated) — authors and licenses in data/photoCredits.js.

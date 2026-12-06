@@ -699,4 +699,17 @@ export default {
   leather: { name: 'ଚମଡ଼ା' },
   cardboard: { name: 'କାର୍ଡବୋର୍ଡ' },
   wax: { name: 'ମହମ' },
+  // Sports — mostly loanwords as spoken in Odisha; ହକି, ବ୍ୟାଡମିଣ୍ଟନ and
+  // ଟେବୁଲ ଟେନିସ are the usual forms. AI-first: check with the family.
+  cricket: { name: 'କ୍ରିକେଟ' },
+  football: { name: 'ଫୁଟବଲ' },
+  'american-football': { name: 'ଆମେରିକୀୟ ଫୁଟବଲ' },
+  basketball: { name: 'ବାସ୍କେଟବଲ' },
+  tennis: { name: 'ଟେନିସ' },
+  badminton: { name: 'ବ୍ୟାଡମିଣ୍ଟନ' },
+  hockey: { name: 'ହକି' },
+  volleyball: { name: 'ଭଲିବଲ' },
+  'table-tennis': { name: 'ଟେବୁଲ ଟେନିସ' },
+  baseball: { name: 'ବେସବଲ' },
+  golf: { name: 'ଗଲ୍ଫ' },
 };

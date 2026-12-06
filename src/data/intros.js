@@ -150,6 +150,11 @@ export const intros = {
     '[gasps] Shiny, soft, hard and bendy — so many materials!',
     'Touch and see — wood, glass, rubber and more!',
   ],
+  'concepts-sports': [
+    "Let's play! Time to learn about sports!",
+    '[gasps] Bats, balls and rackets — so many games!',
+    'Kick it, hit it, throw it — ready, set, go!',
+  ],
   'science-body': [
     "Let's peek inside your body!",
     '[gasps] Bones, blood and brains — what a busy body!',

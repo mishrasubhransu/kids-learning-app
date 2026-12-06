@@ -52,6 +52,7 @@ export default {
   'cat.concepts.garden': 'ବଗିଚା',
   'cat.concepts.monuments': 'ସ୍ମାରକୀ',
   'cat.concepts.materials': 'ଉପାଦାନ',
+  'cat.concepts.sports': 'ଖେଳ',
   'cat.concepts.indian-food': 'ଆମ ଖାଦ୍ୟ',
 
   // Category page chrome

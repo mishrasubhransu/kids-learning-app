@@ -144,6 +144,11 @@ export default {
     '[gasps] Brillante, suave, duro y elástico — ¡cuántos materiales!',
     'Mira y toca — ¡madera, vidrio, goma y más!',
   ],
+  'concepts-sports': [
+    '¡A jugar! ¡Vamos a conocer los deportes!',
+    '[gasps] Bates, pelotas y raquetas — ¡cuántos juegos!',
+    'Patea, golpea, lanza — ¡preparados, listos, ya!',
+  ],
   'science-body': [
     '¡Vamos a mirar dentro de tu cuerpo!',
     '[gasps] Huesos, sangre y cerebro — ¡qué cuerpo tan ocupado!',
