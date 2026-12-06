@@ -704,8 +704,12 @@ ITEMS = {
         "small": "a teeny-tiny red ladybug sitting on a wide green leaf, lots of open space around it to show how little it is",
         "hot": "a glowing campfire with dancing orange flames and a marshmallow toasting on a stick beside it",
         "cold": "an ice-cream cone stacked with frosty scoops, sparkling snowflakes and a light dusting of frost around it",
-        "up": "a red diamond kite soaring high into the sky, ribbons on its tail rippling upward, viewed from below",
-        "down": "a golden autumn leaf drifting gently down from a branch toward the ground, a soft falling motion trail behind it",
+        # Up/down: the same cat and kitchen, cat on the fridge vs on the
+        # floor. The shipped down.webp is a gpt-image-2 image EDIT of
+        # up.webp ("move the cat down to the floor beside the fridge, change
+        # nothing else"), so a text regen from the down prompt loses the match.
+        "up": "a fluffy grey-and-white cat curled up high UP on top of a tall mint-green refrigerator in a simple sunny kitchen, the full refrigerator visible from floor to top so the height is obvious, the cat peeking over the edge with a big smile, nothing on the floor",
+        "down": "the same fluffy grey-and-white cat sitting DOWN on the floor right next to the bottom of the same tall mint-green refrigerator in the same simple sunny kitchen, looking up with a happy face, the top of the refrigerator completely empty",
         "happy": "a bouncing golden puppy mid-leap with a huge doggy grin, ears flying and tail wagging",
         "sad": "a droopy-eared puppy sitting with big watery eyes and one single tear rolling down its cheek",
         "light": "the inside of a cozy children's bedroom in the evening with the ceiling light and bedside lamp switched on, the whole room bright and warm, toys and bed clearly visible",

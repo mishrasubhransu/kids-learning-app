@@ -11,7 +11,7 @@ import { track } from '../../lib/analytics';
 import SessionRecap from '../ui/SessionRecap';
 import { localizedName } from '../../lib/locale';
 import { useLocale } from '../../context/LocaleContext';
-import { wordImages, pickRandom, wordSubject } from '../../data/opposites';
+import { wordImages, pickRandom, pickPairExamples, wordSubject } from '../../data/opposites';
 
 function shuffle(arr) {
   const a = [...arr];
@@ -46,6 +46,10 @@ function buildRounds(items, difficulty, allItems) {
     const promptSide = Math.floor(Math.random() * 2);
     const promptWord = pair.pair[promptSide];
     const answerWord = pair.pair[1 - promptSide];
+    // Prompt and answer come from the SAME example slot, so they stay a
+    // matched set — up arrow with down arrow, cat up with cat down — never
+    // a cat answering an arrow
+    const examples = pickPairExamples(pair, wordImages);
 
     // Pairs sharing a word are out (Old is in Young/Old AND Old/New — New
     // would be a second right answer to "the opposite of old")
@@ -65,13 +69,13 @@ function buildRounds(items, difficulty, allItems) {
     return {
       promptWord,
       promptSubject: wordSubject(pair, promptWord),
-      promptImage: pickRandom(wordImages(pair, promptWord)),
+      promptImage: examples[promptWord],
       answerWord,
       choices: shuffle([
         {
           word: answerWord,
           subject: wordSubject(pair, answerWord),
-          image: pickRandom(wordImages(pair, answerWord)),
+          image: examples[answerWord],
         },
         ...distractors,
       ]),

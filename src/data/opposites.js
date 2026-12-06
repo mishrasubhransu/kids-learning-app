@@ -70,10 +70,12 @@ const opposites = [
     id: 2,
     name: 'Up and Down',
     pair: ['Up', 'Down'],
-    // Second slot is a plain arrow — the symbol itself
+    // First slot: the same grey cat on top of a fridge vs on the floor
+    // beside it (down is an image edit of up, so the kitchen matches).
+    // Second slot is a plain arrow — the symbol itself.
     images: {
-      Up: ['/opposites/up.webp', '/opposites/up-arrow.webp'],
-      Down: ['/opposites/down.webp', '/opposites/down-arrow.webp'],
+      Up: ['/opposites/up.webp?v=2', '/opposites/up-arrow.webp'],
+      Down: ['/opposites/down.webp?v=2', '/opposites/down-arrow.webp'],
     },
     tests: [
       { question: 'Which one is up?', correctAnswer: 'Up', sceneImage: '/opposites/scenes/up-down-scene.webp' },
