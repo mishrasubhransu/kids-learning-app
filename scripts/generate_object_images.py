@@ -1188,7 +1188,7 @@ ITEMS = {
         "american-football": "an American football player in a shiny helmet and shoulder pads running with a brown oval American football tucked under his arm, on a green field with white yard lines",
         "american-football-2": "an American football quarterback in a helmet and shoulder pads throwing the brown oval football, the ball spiraling through the air",
         "american-football-3": "a brown leather American football with white laces lying on green grass next to a shiny football helmet",
-        "basketball": "a basketball player jumping up and dunking an orange basketball through the hoop and net, on an indoor wooden court",
+        "basketball": "a basketball player leaping up toward the hoop with the orange basketball raised high in one hand, about to dunk: the ball is in the air just below the rim, not yet in the hoop, and his hand is still below the rim; a defender in a different colored jersey jumping beside him and two more players on the court around them, as if in the middle of a game, indoor wooden court",
         "basketball-2": "a basketball player bouncing an orange basketball while dribbling down a wooden court, the hoop in the background",
         "basketball-3": "an orange basketball sitting on a shiny wooden court floor right under a basketball hoop with a white net",
         "tennis": "a tennis player swinging a racket to hit a bright yellow tennis ball on a green hard court, the net behind her",

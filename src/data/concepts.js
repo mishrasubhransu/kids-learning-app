@@ -584,7 +584,7 @@ export const conceptItems = {
     { id: 0, name: 'Cricket', images: ['/concepts/sports/cricket.webp', '/concepts/sports/cricket-2.webp', '/concepts/sports/cricket-3.webp', '/concepts/sports/cricket-4.webp'] },
     { id: 1, name: 'Football', images: ['/concepts/sports/football.webp', '/concepts/sports/football-2.webp', '/concepts/sports/football-3.webp', '/concepts/sports/football-4.webp'] },
     { id: 2, name: 'American Football', images: ['/concepts/sports/american-football.webp', '/concepts/sports/american-football-2.webp', '/concepts/sports/american-football-3.webp', '/concepts/sports/american-football-4.webp'] },
-    { id: 3, name: 'Basketball', images: ['/concepts/sports/basketball.webp', '/concepts/sports/basketball-2.webp', '/concepts/sports/basketball-3.webp', '/concepts/sports/basketball-4.webp'] },
+    { id: 3, name: 'Basketball', images: ['/concepts/sports/basketball.webp?v=2', '/concepts/sports/basketball-2.webp', '/concepts/sports/basketball-3.webp', '/concepts/sports/basketball-4.webp'] },
     { id: 4, name: 'Tennis', images: ['/concepts/sports/tennis.webp', '/concepts/sports/tennis-2.webp', '/concepts/sports/tennis-3.webp', '/concepts/sports/tennis-4.webp'] },
     { id: 5, name: 'Badminton', images: ['/concepts/sports/badminton.webp', '/concepts/sports/badminton-2.webp', '/concepts/sports/badminton-3.webp', '/concepts/sports/badminton-4.webp'] },
     { id: 6, name: 'Hockey', images: ['/concepts/sports/hockey.webp', '/concepts/sports/hockey-2.webp', '/concepts/sports/hockey-3.webp', '/concepts/sports/hockey-4.webp'] },
