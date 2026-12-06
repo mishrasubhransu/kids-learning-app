@@ -10,6 +10,7 @@ import preloadImages from '../../utils/preloadImages';
 import ownedByFocusedControl from '../../utils/ownedByFocusedControl';
 import ItemMedia from '../ui/ItemMedia';
 import { pairExamplesAt, exampleSlotCount, wordSubject } from '../../data/opposites';
+import useVerticalSwipe from '../../hooks/useVerticalSwipe';
 
 // The two poles of every pair: warm for the first word, cool for its opposite.
 const POLES = [
@@ -186,18 +187,21 @@ const PairLearnView = ({ items, holdIntro = false }) => {
     return () => clearTimeout(cooldownTimerRef.current);
   }, []);
 
-  // Up/Down: the same pair in another of its example sets (cat or arrows,
-  // picture or video). Writes the per-child record, so the pair's rotation
+  // Up/Down (or a vertical swipe): the same pair in another of its example
+  // sets (cat or arrows, picture or video), quietly — no repeated word. Writes the per-child record, so the pair's rotation
   // carries on from the set the child last saw.
   const stepSlot = useCallback((dir) => {
     const count = exampleSlotCount(currentItem);
     if (count < 2) return false;
+    // Same wait as Next, so a flurry of swipes can't strobe the pictures
+    if (isCoolingDownRef.current) return true;
     setIsAutoplay(false);
     const next = (shownSlot(currentItem, shownSlots) + dir + count) % count;
     setShownSlots(JSON.stringify({ ...shownSlots, [currentItem.id]: next }));
-    speak(itemPart(activeSubject));
+    startCooldown();
     return true;
-  }, [currentItem, shownSlots, setShownSlots, speak, activeSubject]);
+  }, [currentItem, shownSlots, setShownSlots, startCooldown]);
+  useVerticalSwipe(stepSlot, !holdIntro);
 
   const handleCardTap = (tappedSide) => {
     const tappedStep = pairIndex * 2 + tappedSide;

@@ -16,6 +16,7 @@ import { pickForArrival, recordShown, variantList, withVariant } from '../../lib
 import { track } from '../../lib/analytics';
 import { itemPart, spellPart, spelledPart } from '../../lib/voiceKeys';
 import { preloadVoiceClips, hasVoiceClip } from '../../lib/voice';
+import useVerticalSwipe from '../../hooks/useVerticalSwipe';
 
 // No yellow here: these back white text, and white on #f1c40f is ~1.6:1
 const bgColors = [
@@ -354,18 +355,22 @@ const ScrollView = ({ items, category, objectIcons, shapeColor, objectType, hold
     }
   }, [stopAutoplay, film, filmState, sayAgain, currentIndex, playFilm]);
 
-  // Up/Down: the same item, another of its pictures or clips — the name is
-  // said again with it. Items with a single example ignore the keys.
+  // Up/Down (or a vertical swipe): the same item, another of its pictures
+  // or clips — quietly, the name isn't said again. Items with a single
+  // example ignore it.
   const examples = variantList(currentItem);
   const stepVariant = useCallback((dir) => {
     if (!examples || examples.length < 2) return false;
+    // Same wait as Next, so a flurry of swipes can't strobe the pictures
+    if (isCoolingDownRef.current) return true;
     stopAutoplay();
     hasInteracted.current = true;
     const from = shownItem.variantIndex ?? 0;
     setVariantFlip({ arrival, index: (from + dir + examples.length) % examples.length });
-    if (!isRevealCategory || revealed) speakCurrent();
+    startCooldown();
     return true;
-  }, [examples, stopAutoplay, shownItem, arrival, isRevealCategory, revealed, speakCurrent]);
+  }, [examples, stopAutoplay, shownItem, arrival, startCooldown]);
+  useVerticalSwipe(stepVariant, !holdIntro);
 
   // Keyboard navigation — inert while the intro page is up (its own
   // listener turns those keys into "skip the intro")

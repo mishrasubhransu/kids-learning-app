@@ -8,6 +8,7 @@ import { LOCALES } from '../../locales';
 import { useLocale } from '../../context/LocaleContext';
 import { useChildProfile } from '../../context/ChildProfileContext';
 import ownedByFocusedControl from '../../utils/ownedByFocusedControl';
+import useVerticalSwipe from '../../hooks/useVerticalSwipe';
 
 // One family member at a time: big photo, their name said out loud (the
 // ElevenLabs name clip when it exists, TTS otherwise), arrows to move on —
@@ -127,30 +128,37 @@ const FamilyLearnView = ({ items, holdIntro = false }) => {
   // forward mashing
   const goPrev = useCallback(() => goTo(-1), [goTo]);
 
+  // Up/Down (or a vertical swipe): the same person in their next (or
+  // previous) photo, quietly — the name isn't said again
+  const stepPhoto = useCallback((dir) => {
+    const count = current?.images?.length || 0;
+    if (count < 2) return false;
+    // Same gate as Next: wait out the cooldown and the name clip
+    if (isCoolingDownRef.current || isAudioPlayingRef.current) return true;
+    const from =
+      photoIdx === null
+        ? Math.max(0, current.images.indexOf(current.image))
+        : photoIdx % count;
+    setPhotoIdx((from + dir + count) % count);
+    startCooldown();
+    return true;
+  }, [current, photoIdx, startCooldown]);
+  useVerticalSwipe(stepPhoto, !holdIntro);
+
   useEffect(() => {
     const onKey = (e) => {
       if (holdIntro || e.repeat || ownedByFocusedControl(e)) return;
       if (e.key === 'ArrowRight') goNext();
       else if (e.key === 'ArrowLeft') goPrev();
       else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        // Up/Down: the same person in their next (or previous) photo
-        const count = current?.images?.length || 0;
-        if (count < 2) return;
-        e.preventDefault();
-        const from =
-          photoIdx === null
-            ? Math.max(0, current.images.indexOf(current.image))
-            : photoIdx % count;
-        const dir = e.key === 'ArrowDown' ? 1 : -1;
-        setPhotoIdx((from + dir + count) % count);
-        sayName(current);
+        if (stepPhoto(e.key === 'ArrowDown' ? 1 : -1)) e.preventDefault();
       } else if (e.key === 'r' || e.key === 'R') {
         if (current) sayName(current);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goNext, goPrev, sayName, current, photoIdx, holdIntro]);
+  }, [goNext, goPrev, sayName, current, stepPhoto, holdIntro]);
 
   if (!current) return null;
 

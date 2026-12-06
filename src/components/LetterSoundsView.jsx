@@ -11,6 +11,7 @@ import {
 import preloadImages from '../utils/preloadImages';
 import ownedByFocusedControl from '../utils/ownedByFocusedControl';
 import nextBgColor from '../utils/nextBgColor';
+import useVerticalSwipe from '../hooks/useVerticalSwipe';
 
 // No yellow here: these back white text, and white on #f1c40f is ~1.6:1
 // (it would also swallow the yellow letter-highlight in HighlightedWord)
@@ -168,17 +169,22 @@ const LetterSoundsView = () => {
     goTo((i) => (i < letterSounds.length - 1 ? i + 1 : 0));
   }, [goTo]);
 
-  // Up/Down: the same letter with another of its words (a: airplane,
-  // apple…). The letter-change effect plays the new word's clip.
+  // Up/Down (or a vertical swipe): the same letter with another of its
+  // words (a: airplane, apple…). The letter-change effect plays the new
+  // word's clip — a different word, so it's news, not a repeat.
   const stepWord = useCallback((dir) => {
     if (words.length < 2) return false;
+    // Same gate as Next: wait out the cooldown and the current clip
+    if (isCoolingDownRef.current || isAudioPlayingRef.current) return true;
     setIsAutoplay(false);
     setCurrent((prev) => ({
       ...prev,
       wordIdx: (prev.wordIdx + dir + words.length) % words.length,
     }));
+    startCooldown();
     return true;
-  }, [words.length]);
+  }, [words.length, startCooldown]);
+  useVerticalSwipe(stepWord);
 
   // Keyboard navigation
   useEffect(() => {
