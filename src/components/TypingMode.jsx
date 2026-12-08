@@ -83,7 +83,8 @@ const TypingMode = () => {
   // Test mode state
   const [testTarget, setTestTarget] = useState(null);
   const [testResult, setTestResult] = useState(null); // 'correct' | 'wrong' | null
-  const [testOrder, setTestOrder] = useState('random'); // 'random' | 'sequential'
+  // A to Z by default; a parent can pick Random on the test's start screen
+  const [testOrder, setTestOrder] = useState('sequential'); // 'sequential' | 'random'
   const [testIndex, setTestIndex] = useState(0);
   const [testCorrectCount, setTestCorrectCount] = useState(0);
   const [testComplete, setTestComplete] = useState(false);
@@ -293,8 +294,8 @@ const TypingMode = () => {
               onChange={(e) => setTestOrder(e.target.value)}
               className="bg-white/20 text-white rounded-lg px-4 py-2 text-sm cursor-pointer border border-white/20 focus-visible:outline-white/70"
             >
-              <option value="random" className="text-gray-800">{t('typing.random')}</option>
               <option value="sequential" className="text-gray-800">{t('typing.atoz')}</option>
+              <option value="random" className="text-gray-800">{t('typing.random')}</option>
             </select>
           </div>
           <button
