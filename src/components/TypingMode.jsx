@@ -88,7 +88,9 @@ const TypingMode = () => {
   const [testIndex, setTestIndex] = useState(0);
   const [testCorrectCount, setTestCorrectCount] = useState(0);
   const [testComplete, setTestComplete] = useState(false);
-  const [testSeenLetters, setTestSeenLetters] = useState(() => new Set());
+  // This run's letters: A–Z as is, or shuffled once at the start for
+  // Random — every letter exactly once, never a repeat within a run
+  const [testQueue, setTestQueue] = useState(allLetters);
   const [showRecap, setShowRecap] = useState(false);
   const testResultTimerRef = useRef(null);
 
@@ -122,14 +124,9 @@ const TypingMode = () => {
     oscillator.stop(now + 1);
   }, []);
 
-  // Generate a test target letter
-  const generateTestTarget = useCallback((order, index) => {
-    let target;
-    if (order === 'sequential') {
-      target = allLetters[index % allLetters.length];
-    } else {
-      target = allLetters[Math.floor(Math.random() * allLetters.length)];
-    }
+  // Ask for the run's letter at this position
+  const generateTestTarget = useCallback((queue, index) => {
+    const target = queue[index];
     setTestTarget(target);
     setTestResult(null);
     setTimeout(() => speak(typeLetterPart(target)), 300);
@@ -142,8 +139,9 @@ const TypingMode = () => {
     setTestIndex(0);
     setTestResult(null);
     setTestComplete(false);
-    setTestSeenLetters(new Set());
-    generateTestTarget(testOrder, 0);
+    const queue = testOrder === 'random' ? shuffle(allLetters) : allLetters;
+    setTestQueue(queue);
+    generateTestTarget(queue, 0);
   }, [testOrder, generateTestTarget]);
 
   // Reset test state when leaving test mode
@@ -154,7 +152,6 @@ const TypingMode = () => {
       setTestCorrectCount(0);
       setTestIndex(0);
       setTestComplete(false);
-      setTestSeenLetters(new Set());
       setShowRecap(false);
       clearTimeout(testResultTimerRef.current);
     }
@@ -195,17 +192,14 @@ const TypingMode = () => {
         clearTimeout(testResultTimerRef.current);
         testResultTimerRef.current = setTimeout(() => {
           const nextIndex = testIndex + 1;
-          const nextSeen = new Set(testSeenLetters);
-          nextSeen.add(testTarget);
-          setTestSeenLetters(nextSeen);
           setTestIndex(nextIndex);
           setBgColor('#2c3e50');
-          if (nextSeen.size >= allLetters.length) {
+          if (nextIndex >= testQueue.length) {
             setTestComplete(true);
             setTestTarget(null);
             setShowRecap(true); // recap sticker moment over the trophy screen
           } else {
-            generateTestTarget(testOrder, nextIndex);
+            generateTestTarget(testQueue, nextIndex);
           }
         }, 1500);
       } else {
@@ -237,7 +231,7 @@ const TypingMode = () => {
     } else {
       speak(itemPart(char));
     }
-  }, [mode, testTarget, testResult, testCorrectCount, testIndex, testOrder, testComplete, testSeenLetters, speak, cancel, locked, withLock, playTone, playPositive, playEncouragement, generateTestTarget]);
+  }, [mode, testTarget, testResult, testCorrectCount, testIndex, testQueue, testComplete, speak, cancel, locked, withLock, playTone, playPositive, playEncouragement, generateTestTarget]);
 
   const handleKeyPress = useCallback((event) => {
     // Ignore key repeats (holding down)
