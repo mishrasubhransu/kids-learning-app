@@ -58,8 +58,8 @@ const Home = () => {
     );
   };
 
-  // ABC/Aa on the Alphabets and Letter Sounds cards — the same setting both
-  // lessons read
+  // ABC/abc on the Alphabets, Letter Sounds and Typing cards — one setting
+  // all three lessons read, so flipping any pill flips them all
   const [letterCase, setLetterCase] = useChildSetting('letterCase', 'capital', {
     legacyKey: 'setting-letterCase',
   });
@@ -179,7 +179,7 @@ const Home = () => {
                     {additionObjects[additionObject].emoji}
                   </button>
                 </div>
-              ) : category.id === 'alphabets' || category.id === 'letter-sounds' ? (
+              ) : category.id === 'alphabets' || category.id === 'letter-sounds' || category.id === 'typing' ? (
                 <button
                   onClick={toggleLetterCase}
                   aria-pressed={letterCase === 'small'}

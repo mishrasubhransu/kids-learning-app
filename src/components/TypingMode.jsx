@@ -10,6 +10,7 @@ import useAudioLock from '../hooks/useAudioLock';
 import usePhysicalKeyboard from '../hooks/usePhysicalKeyboard';
 import ownedByFocusedControl from '../utils/ownedByFocusedControl';
 import shuffle from '../utils/shuffle';
+import useChildSetting from '../hooks/useChildSetting';
 
 // No yellow here: these back white text, and white on #f1c40f is ~1.6:1
 const colors = [
@@ -71,6 +72,13 @@ const TypingMode = () => {
   const { playPositive, playEncouragement } = useAudioFeedback();
   const { locked, withLock } = useAudioLock();
   const audioCtxRef = useRef(null);
+  // The ABC/abc pill on the home card (shared with Alphabets and Letter
+  // Sounds). Letters stay uppercase internally — keys, answers and voice
+  // clips — and only what's drawn on screen follows the pill.
+  const [letterCase] = useChildSetting('letterCase', 'capital', {
+    legacyKey: 'setting-letterCase',
+  });
+  const shown = (ch) => (ch && letterCase === 'small' ? ch.toLowerCase() : ch);
 
   // Test mode state
   const [testTarget, setTestTarget] = useState(null);
@@ -154,9 +162,11 @@ const TypingMode = () => {
   const recapTiles = useMemo(
     () =>
       testComplete
-        ? shuffle(allLetters).slice(0, 8).map((letter) => ({ text: letter }))
+        ? shuffle(allLetters).slice(0, 8).map((letter) => ({
+            text: letterCase === 'small' ? letter.toLowerCase() : letter,
+          }))
         : [],
-    [testComplete]
+    [testComplete, letterCase]
   );
 
   // Cleanup on unmount
@@ -307,7 +317,7 @@ const TypingMode = () => {
           textShadow: '4px 4px 10px rgba(0,0,0,0.3)',
           fontFamily: 'Arial, sans-serif'
         }}>
-          {testTarget}
+          {shown(testTarget)}
         </div>
         {testResult === 'correct' && (
           <div className="text-4xl md:text-6xl">🎉</div>
@@ -387,7 +397,7 @@ const TypingMode = () => {
               textShadow: '4px 4px 10px rgba(0,0,0,0.3)',
               fontFamily: 'Arial, sans-serif'
             }}>
-              {currentLetter || (mode === 'music' ? '♫' : 'Hi!')}
+              {shown(currentLetter) || (mode === 'music' ? '♫' : 'Hi!')}
             </div>
 
             {/* Instructions */}
@@ -412,7 +422,7 @@ const TypingMode = () => {
               onClick={() => handleChar(ch)}
               className="w-11 h-11 md:w-14 md:h-14 rounded-lg md:rounded-xl bg-white/15 hover:bg-white/25 active:bg-white/40 motion-safe:active:scale-90 text-white text-2xl md:text-3xl font-bold transition-all focus-visible:outline-white/70"
             >
-              {ch}
+              {shown(ch)}
             </button>
           ))}
         </div>
