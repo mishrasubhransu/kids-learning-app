@@ -93,6 +93,9 @@ const TypingMode = () => {
   const [testQueue, setTestQueue] = useState(allLetters);
   const [showRecap, setShowRecap] = useState(false);
   const testResultTimerRef = useRef(null);
+  // Bumped when a run starts or the test is left, so feedback that finishes
+  // after that can't advance a run that's no longer on screen
+  const testRunRef = useRef(0);
 
   // Initialize audio context on first interaction
   const initAudio = useCallback(() => {
@@ -135,6 +138,7 @@ const TypingMode = () => {
 
   // Start the typing test
   const startTest = useCallback(() => {
+    testRunRef.current += 1;
     setTestCorrectCount(0);
     setTestIndex(0);
     setTestResult(null);
@@ -147,6 +151,7 @@ const TypingMode = () => {
   // Reset test state when leaving test mode
   useEffect(() => {
     if (mode !== 'test') {
+      testRunRef.current += 1;
       setTestTarget(null);
       setTestResult(null);
       setTestCorrectCount(0);
@@ -187,21 +192,25 @@ const TypingMode = () => {
         const newCount = testCorrectCount + 1;
         setTestCorrectCount(newCount);
         setBgColor('#2ecc71');
-        withLock(() => playPositive(newCount));
-
         clearTimeout(testResultTimerRef.current);
-        testResultTimerRef.current = setTimeout(() => {
-          const nextIndex = testIndex + 1;
-          setTestIndex(nextIndex);
-          setBgColor('#2c3e50');
-          if (nextIndex >= testQueue.length) {
-            setTestComplete(true);
-            setTestTarget(null);
-            setShowRecap(true); // recap sticker moment over the trophy screen
-          } else {
-            generateTestTarget(testQueue, nextIndex);
-          }
-        }, 1500);
+        const run = testRunRef.current;
+        // Move on only once the praise has finished — a fixed timer cut
+        // longer (personalized) praises off with the next "type the letter".
+        withLock(() => playPositive(newCount)).then(() => {
+          if (run !== testRunRef.current) return; // left the test meanwhile
+          testResultTimerRef.current = setTimeout(() => {
+            const nextIndex = testIndex + 1;
+            setTestIndex(nextIndex);
+            setBgColor('#2c3e50');
+            if (nextIndex >= testQueue.length) {
+              setTestComplete(true);
+              setTestTarget(null);
+              setShowRecap(true); // recap sticker moment over the trophy screen
+            } else {
+              generateTestTarget(testQueue, nextIndex);
+            }
+          }, 500);
+        });
       } else {
         setTestResult('wrong');
         setBgColor('#e74c3c');
