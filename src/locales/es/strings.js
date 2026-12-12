@@ -143,4 +143,61 @@ export default {
   'typing.musicHint': '¡Toca o escribe A-Z para tocar Estrellita dónde estás!',
   'typing.keepGoing': '¡Sigue así! Cada letra se dice en voz alta.',
   'typing.tapAny': '¡Toca o escribe cualquier letra o número!',
+
+  // Sign in + guardian confirmation. Parent-facing, and shown in the
+  // BROWSER's language (useBrowserLocale) — nobody is signed in yet, so
+  // there is no child profile to take a language from.
+  // AI-drafted 2026-12-11, not yet reviewed by a native speaker.
+  'login.subtitle': 'Inicia sesión o crea tu cuenta gratis',
+  'login.google': 'Continuar con Google',
+  'login.apple': 'Continuar con Apple',
+  'login.email': 'Continuar con correo electrónico',
+  'login.or': 'o',
+  'login.signingIn': 'Iniciando sesión…',
+  'login.emailLabel': 'Tu correo electrónico',
+  'login.emailPlaceholder': 'tu@correo.com',
+  'login.emailHint': 'Te enviaremos un código de {digits} dígitos. Sin contraseña.',
+  'login.sendCode': 'Enviarme un código',
+  'login.sending': 'Enviando…',
+  'login.back': 'Atrás',
+  'login.codeTitle': 'Revisa tu correo',
+  'login.codeSentTo': 'Enviamos un código de {digits} dígitos a {email}.',
+  'login.codeLabel': 'Código de {digits} dígitos',
+  'login.verify': 'Iniciar sesión',
+  'login.verifying': 'Comprobando…',
+  'login.resend': 'Enviar un código nuevo',
+  'login.resendIn': 'Enviar un código nuevo en {seconds} s',
+  'login.resent': 'Te enviamos un código nuevo.',
+  'login.changeEmail': 'Usar otro correo',
+  'login.spamHint': '¿No lo encuentras? Revisa la carpeta de spam.',
+  'login.inApp.note': 'El inicio de sesión con Google no funciona dentro de {app}.',
+  'login.inApp.noteGeneric':
+    'El inicio de sesión con Google no funciona en el navegador de esta app.',
+  'login.inApp.how':
+    'Para usar Google, abre esta página en el navegador de tu teléfono: toca ⋯ arriba y elige «Abrir en el navegador».',
+  'login.inApp.open': 'Abrir en el navegador',
+  'login.inApp.copy': 'Copiar enlace',
+  'login.inApp.copied': 'Enlace copiado',
+  'login.err.email_invalid': 'Eso no parece un correo electrónico.',
+  'login.err.email_cooldown': 'Espera {seconds} segundos antes de pedir otro código.',
+  'login.err.email_rate_limit':
+    'Hemos enviado demasiados correos en la última hora. Inténtalo de nuevo en un rato.',
+  'login.err.rate_limit': 'Demasiados intentos. Espera un minuto e inténtalo de nuevo.',
+  'login.err.code_invalid': 'Ese código no funcionó. Revisa los números o pide un código nuevo.',
+  'login.err.code_expired': 'Ese código ya caducó. Pide uno nuevo.',
+  'login.err.email_unavailable':
+    'El inicio de sesión por correo no está disponible ahora. Inténtalo más tarde.',
+  'login.err.signup_closed': 'Los registros nuevos están en pausa. Inténtalo más tarde.',
+  'login.err.provider_unavailable': 'Esa forma de iniciar sesión no está disponible ahora.',
+  'login.err.network':
+    'No podemos conectar con ToddLearn. Revisa tu conexión e inténtalo de nuevo.',
+  'login.err.unknown': 'Algo salió mal. Inténtalo de nuevo.',
+  'guardian.title': 'Una cosa rápida',
+  'guardian.body':
+    'Las cuentas de ToddLearn son para personas adultas. Los niños usan la app contigo.',
+  'guardian.check': 'Soy madre, padre o tutor legal y tengo 18 años o más.',
+  'guardian.continue': 'Continuar',
+  'guardian.saving': 'Guardando…',
+  'guardian.error': 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.',
+  'guardian.signOut': 'Cerrar sesión',
 };

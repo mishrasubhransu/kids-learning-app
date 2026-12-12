@@ -35,6 +35,7 @@ supabase.auth.onAuthStateChange((_event, session) => {
       email: session.user.email ?? null,
       token: session.access_token,
     };
+    drainAuthFunnel(session.user);
   } else {
     auth = null;
     queue = [];
@@ -96,6 +97,97 @@ export const track = (event, fields = {}) => {
     flushTimer = setInterval(flush, FLUSH_INTERVAL_MS);
   }
 };
+
+// ---- Sign-in funnel ------------------------------------------------------
+// usage_events only accepts rows from a signed-in user, but the sign-in
+// funnel happens before there is one. So those events wait in localStorage
+// (which survives the Google redirect and a closed tab) and are written,
+// with their original times, the moment a sign-in on this device succeeds.
+// The blind spot: someone who never gets in from this browser leaves no
+// rows — counting those needs an anonymous route (AD_LAUNCH_PLAN item 7).
+//
+//   auth_in_app_browser   meta { app, os }           once per page session
+//   auth_method_chosen    meta { method }            google | apple | email
+//   auth_code_requested   meta { resend }
+//   auth_code_verified
+//   auth_failed           meta { method, stage, reason }
+//   auth_completed        meta { method, new_account }   written on drain
+//
+// Every row also carries meta.in_app (the host app, or false).
+
+const LS_AUTH_FUNNEL = 'authFunnel-v1';
+const AUTH_FUNNEL_MAX = 40;
+const AUTH_FUNNEL_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const NEW_ACCOUNT_WINDOW_MS = 10 * 60 * 1000;
+
+const readAuthFunnel = () => {
+  try {
+    const rows = JSON.parse(localStorage.getItem(LS_AUTH_FUNNEL));
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+};
+
+const writeAuthFunnel = (rows) => {
+  try {
+    if (rows.length) localStorage.setItem(LS_AUTH_FUNNEL, JSON.stringify(rows));
+    else localStorage.removeItem(LS_AUTH_FUNNEL);
+  } catch {
+    /* private mode: the funnel is simply not recorded */
+  }
+};
+
+export const trackAuth = (event, meta = {}) => {
+  if (auth) {
+    track(event, { path: window.location.pathname, meta });
+    return;
+  }
+  const rows = readAuthFunnel();
+  rows.push({
+    event,
+    meta,
+    path: window.location.pathname,
+    session_id: sessionId,
+    occurred_at: new Date().toISOString(),
+  });
+  writeAuthFunnel(rows.slice(-AUTH_FUNNEL_MAX));
+};
+
+function drainAuthFunnel(user) {
+  const pending = readAuthFunnel();
+  if (pending.length === 0) return;
+  writeAuthFunnel([]);
+  const fresh = pending.filter(
+    (p) => Date.now() - new Date(p.occurred_at).getTime() < AUTH_FUNNEL_TTL_MS
+  );
+  if (fresh.length === 0) return;
+  for (const p of fresh) {
+    queue.push({
+      ...row(p.event, { path: p.path, meta: { ...p.meta, pre_auth: true } }),
+      session_id: p.session_id,
+      occurred_at: p.occurred_at,
+    });
+  }
+  // The funnel's last step: which method this sign-in finished with
+  const chosen = [...fresh].reverse().find((p) => p.event === 'auth_method_chosen');
+  if (chosen) {
+    const createdAt = new Date(user.created_at ?? 0).getTime();
+    queue.push(
+      row('auth_completed', {
+        path: window.location.pathname,
+        meta: {
+          method: chosen.meta?.method ?? null,
+          in_app: chosen.meta?.in_app ?? false,
+          new_account: Date.now() - createdAt < NEW_ACCOUNT_WINDOW_MS,
+        },
+      })
+    );
+  }
+  if (!flushTimer) {
+    flushTimer = setInterval(flush, FLUSH_INTERVAL_MS);
+  }
+}
 
 const endSegment = () => {
   if (!segment) return;

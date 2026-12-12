@@ -37,3 +37,24 @@ export const LocaleProvider = ({ children }) => {
     <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
   );
 };
+
+// Parent-facing screens that exist before any child profile does (sign-in,
+// the guardian confirmation) can't take their language from a child, so
+// they follow the browser: the first of its preferred languages the app
+// ships, else English.
+const browserLocale = () => {
+  if (typeof navigator === 'undefined') return 'en';
+  const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+  for (const tag of preferred) {
+    const base = String(tag || '').toLowerCase().split('-')[0];
+    if (base === 'en') return 'en';
+    if (LOCALES[base]?.complete) return base;
+  }
+  return 'en';
+};
+
+export const useBrowserLocale = () =>
+  useMemo(() => {
+    const locale = browserLocale();
+    return { locale, t: translateFor(locale) };
+  }, []);

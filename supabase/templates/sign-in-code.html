@@ -1,0 +1,20 @@
+<!--
+  ToddLearn sign-in email: a typed code, no link.
+
+  Paste this as the body of BOTH templates in Supabase → Authentication →
+  Emails → Templates:
+    • "Confirm sign up"    (what a brand-new address receives)
+    • "Magic link or OTP"  (what a returning address receives)
+  Subject for both:  Your ToddLearn code: {{ .Token }}
+
+  No link on purpose: a link opened from the mail app lands in a different
+  browser than the one the parent started in (always, inside Instagram).
+  {{ .Token }} has as many digits as "Email OTP Length" — keep that at 6 to
+  match EMAIL_OTP_LENGTH in src/lib/authConfig.js.
+-->
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 420px; margin: 0 auto; padding: 24px; color: #1f2937;">
+  <h1 style="font-size: 22px; margin: 0 0 16px;">ToddLearn</h1>
+  <p style="font-size: 16px; line-height: 1.5; margin: 0 0 16px;">Here is your sign-in code. Type it on the page where you asked for it.</p>
+  <p style="font-size: 36px; font-weight: 700; letter-spacing: 6px; text-align: center; background: #eef2ff; border-radius: 12px; padding: 16px; margin: 0 0 16px; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;">{{ .Token }}</p>
+  <p style="font-size: 14px; line-height: 1.5; color: #6b7280; margin: 0;">The code works for one hour. If you didn't ask for it, you can ignore this email — nobody can sign in without it.</p>
+</div>

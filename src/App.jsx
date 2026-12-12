@@ -41,7 +41,7 @@ const AdminGate = ({ children }) => {
 };
 
 const App = () => {
-  const { user } = useAuth();
+  const { user, guardian } = useAuth();
   usePageTracking();
 
   useEffect(() => {
@@ -95,7 +95,8 @@ const App = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <FeedbackButton />
-      {user && <InvitePrompt />}
+      {/* Not on top of a new account's guardian confirmation */}
+      {user && guardian === 'ok' && <InvitePrompt />}
     </>
   );
 };
