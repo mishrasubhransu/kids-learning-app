@@ -125,7 +125,7 @@ export const FamilyProvider = ({ children }) => {
     return data;
   };
 
-  // email = pre-authorize that Gmail (30 days, claimed on its sign-in);
+  // email = pre-authorize that address (30 days, claimed on its sign-in);
   // no email = a 15-minute code to type in
   const issueInvite = useCallback(
     async (role, childProfileId = null, email = null) => {

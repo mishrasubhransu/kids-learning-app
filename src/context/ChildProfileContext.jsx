@@ -236,7 +236,7 @@ export const ChildProfileProvider = ({ children }) => {
         setLoading(false);
         return;
       }
-      // A different Google account on this device must not see the previous
+      // A different account on this device must not see the previous
       // family's cached names
       const cached = readCache();
       if (cached && cached.userId !== user.id) {

@@ -12,8 +12,8 @@ import { formatCode, useCountdown, mmss } from './inviteCode';
 //   Parents — equal control. Invite by email (good for 30 days), or with
 //             a 15-minute code the other adult types in THEIR Parent Zone
 //             → Family accounts → Join.
-//   Child logins — one Google account per child, bound to that profile.
-//             Always by email: the parent types the kid's Gmail here. When
+//   Child logins — one account per child, bound to that profile.
+//             Always by email: the parent types the kid's email here. When
 //             that account signs in it is asked for a code — "Show code"
 //             on the pending row reveals one for 60 seconds — and then
 //             lands straight in the child's lessons: no family of its own,
@@ -108,7 +108,7 @@ const InviteCard = ({ title, hint, issue, onClose }) => {
   );
 };
 
-// Type the other account's Gmail; the invite waits for that login. A typo
+// Type the other account's sign-in email; the invite waits for that login. A typo
 // here would hand a stranger a seat at the family (a child seat sees the
 // kids' names and the My Family photos; a parent seat sees everything), so
 // the address is read back large for a second look before it's saved —
@@ -196,7 +196,7 @@ const EmailInviteCard = ({ title, hint, confirmLabel, onSubmit, onDone, onCode, 
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && submit()}
-            placeholder="name@gmail.com"
+            placeholder="name@example.com"
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
@@ -520,7 +520,7 @@ const FamilyAccounts = () => {
     return (
       <EmailInviteCard
         title="Invite a parent"
-        hint="Their Google email. When that account signs in to ToddLearn it is asked for a code you show from here, then gets the same control you have. The invite is good for 30 days."
+        hint="The email they sign in to ToddLearn with, typed exactly. When that account signs in to ToddLearn it is asked for a code you show from here, then gets the same control you have. The invite is good for 30 days."
         confirmLabel="Invite"
         onSubmit={(email) => issueInvite('parent', null, email)}
         onDone={(inv) => setPanel({ reveal: inv, title: 'Code for the new parent' })}
@@ -533,7 +533,7 @@ const FamilyAccounts = () => {
     return (
       <InviteCard
         title="Invite a parent with a code"
-        hint="On their device, they sign in with their own Google account, open Parent Zone → Family accounts → Join a family, and type this code. They get the same control you have."
+        hint="On their device, they sign in with their own account, open Parent Zone → Family accounts → Join a family, and type this code. They get the same control you have."
         issue={() => issueInvite('parent')}
         onClose={() => setPanel(null)}
       />
@@ -545,7 +545,7 @@ const FamilyAccounts = () => {
     return (
       <EmailInviteCard
         title={`Link a login for ${childName(c)}`}
-        hint={`${childName(c)}'s own Google email. Sign that account in on ${childName(c)}'s device; it asks for a code you show from here, then lands straight in ${childName(c)}'s lessons with the Parent Zone closed to it. The invite is good for 30 days.`}
+        hint={`The email ${childName(c)} will sign in with, typed exactly. Sign that account in on ${childName(c)}'s device; it asks for a code you show from here, then lands straight in ${childName(c)}'s lessons with the Parent Zone closed to it. The invite is good for 30 days.`}
         confirmLabel="Link"
         onSubmit={(email) => issueInvite('child', c.id, email)}
         onDone={(inv) => setPanel({ reveal: inv, title: `Code for ${childName(c)}'s login` })}

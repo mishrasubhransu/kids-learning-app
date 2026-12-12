@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowDownLeft, Loader2, X } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { formatCode, useCountdown } from './inviteCode';
 
-// COPY a family's customization to another Google account that wants its
+// COPY a family's customization to another account that wants its
 // own independent version (a grandparent's house, say). For a child's own
 // device, or a second parent, link the account to the family instead
 // (FamilyAccounts.jsx) — that stays in sync, this is a one-off fork.
@@ -75,7 +75,7 @@ const SendPanel = ({ session, onClose }) => {
         <div>
           <div className="font-semibold text-gray-800">Copy to another account</div>
           <p className="text-sm text-gray-500 mt-1">
-            On the other device, sign in with the receiving Google account, open
+            On the other device, sign in with the receiving account, open
             Parent Zone → Account → <b>Receive</b>, and type this code. Everything
             on that account is replaced by yours. Your own account keeps its copy.
           </p>
@@ -249,7 +249,7 @@ const AccountTransfer = () => {
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-4">
       <div className="text-sm text-gray-600 mb-3">
-        Copy everything to a separate Google account that should have its own
+        Copy everything to a separate account that should have its own
         independent version — the copy won't stay in sync. To share with a
         second parent or give a child their own login, use Family accounts
         above instead. Codes last {CODE_TTL_LABEL}.

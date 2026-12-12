@@ -585,7 +585,7 @@ const ParentZone = () => {
         {/* ---- Family accounts ---- */}
         <SectionTitle>Family accounts</SectionTitle>
         <p className="text-sm text-gray-500 -mt-2 mb-3">
-          Other Google accounts that share this family: a second parent with
+          Other accounts that share this family: a second parent with
           the same controls, or a child&apos;s own login so their device never
           carries yours.
         </p>
