@@ -24,6 +24,14 @@ html, body, #root {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Tracing on screen: no pan or zoom anywhere — see hooks/useNoPageGestures */
+html.no-page-gestures,
+html.no-page-gestures body,
+html.no-page-gestures #root,
+html.no-page-gestures * {
+  touch-action: none;
+}
+
 /* The kid-proofing above must not break typing fields (feedback textarea) */
 input, textarea {
   -webkit-user-select: text;

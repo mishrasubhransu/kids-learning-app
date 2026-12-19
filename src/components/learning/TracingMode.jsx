@@ -6,6 +6,7 @@ import useAudioFeedback from '../../hooks/useAudioFeedback';
 import ownedByFocusedControl from '../../utils/ownedByFocusedControl';
 import { useChildProfile } from '../../context/ChildProfileContext';
 import { track } from '../../lib/analytics';
+import useNoPageGestures from '../../hooks/useNoPageGestures';
 import TraceBoard from './TraceBoard';
 
 const brushColors = [
@@ -17,6 +18,7 @@ const brushColors = [
 const NAV_QUIET_MS = 1500;
 
 const TracingMode = ({ items, category }) => {
+  useNoPageGestures();
   const [currentIndex, setCurrentIndex] = useState(0);
   // Bumping `attempt` remounts the board — a fresh try at the same character
   const [attempt, setAttempt] = useState(0);
