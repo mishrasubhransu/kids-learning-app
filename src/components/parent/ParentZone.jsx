@@ -515,14 +515,21 @@ const ParentZone = () => {
                 onChange={(v) => patch({ soundEffects: v })}
               />
               <OptionRow
-                label="Hard tracing"
-                hint="Tracing letters and numbers: each line in one go — lifting the finger part-way starts that line over — and only movement along the line counts"
+                label="Tracing level"
+                hint="Tracing letters and numbers. 1: progress is kept when the finger lifts or slips. 2: each line in one go — lifting part-way starts that line over. 3: as 2, and wandering off the line starts it over too"
                 options={[
-                  { value: true, label: 'On' },
-                  { value: false, label: 'Off' },
+                  { value: 1, label: '1' },
+                  { value: 2, label: '2' },
+                  { value: 3, label: '3' },
                 ]}
-                value={settings.traceHard === true}
-                onChange={(v) => patch({ traceHard: v })}
+                value={
+                  [1, 2, 3].includes(settings.traceLevel)
+                    ? settings.traceLevel
+                    : settings.traceHard === true
+                      ? 2
+                      : 1
+                }
+                onChange={(v) => patch({ traceLevel: v, traceHard: v >= 2 })}
               />
               <OptionRow
                 label="Lesson size"

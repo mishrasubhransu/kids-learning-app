@@ -30,8 +30,15 @@ const TracingMode = ({ items, category }) => {
   const { playPositive } = useAudioFeedback();
   const { activeChild } = useChildProfile();
   const soundOn = activeChild?.settings?.soundEffects !== false;
-  // Parent Zone "Hard tracing": no lifting mid-stroke, stay on the line
-  const hardTrace = activeChild?.settings?.traceHard === true;
+  // Parent Zone "Tracing level": 1 keeps progress, 2 restarts a line when
+  // the finger lifts part-way, 3 also when it wanders off the line.
+  // traceHard is the older on/off switch (on = level 2).
+  const settings = activeChild?.settings;
+  const traceLevel = [1, 2, 3].includes(settings?.traceLevel)
+    ? settings.traceLevel
+    : settings?.traceHard === true
+      ? 2
+      : 1;
 
   const currentItem = items[currentIndex];
   const displayText = currentItem.display || currentItem.name;
@@ -44,9 +51,9 @@ const TracingMode = ({ items, category }) => {
   // has been followed from its start dot to its end, in order.
   const handleComplete = useCallback(() => {
     setCompleted(true);
-    track('trace_complete', { category, item: currentItem.name, hard: hardTrace });
+    track('trace_complete', { category, item: currentItem.name, hard: traceLevel >= 2, level: traceLevel });
     playPositive(1);
-  }, [category, currentItem, playPositive, hardTrace]);
+  }, [category, currentItem, playPositive, traceLevel]);
 
   const handleRestart = () => {
     setCompleted(false);
@@ -136,7 +143,7 @@ const TracingMode = ({ items, category }) => {
           text={displayText}
           color={brushColor}
           soundOn={soundOn}
-          hard={hardTrace}
+          level={traceLevel}
           onComplete={handleComplete}
         />
         {completed && (

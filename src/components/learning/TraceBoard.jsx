@@ -19,6 +19,9 @@ import { buildTrace, pointsAttr } from '../../lib/traceGeometry';
 // along the stroke — a sideways sweep with a little forward
 // drift paints nothing. Finished strokes are kept; lifting BETWEEN strokes
 // is how letters are written.
+//
+// Strict mode (level 3) adds: wandering off the grey road part-way also
+// sends that stroke's paint back to its start, instead of just pausing it.
 const ROAD = 15; // stroke thickness
 const GRAB = 20; // finger lands this close to the green dot → it takes hold
 const REGRAB = 11; // finger slides back onto the dot after wandering off
@@ -36,10 +39,16 @@ const ALONG = 0.35; // cos of the widest angle a step may make with the stroke (
 const HARD_FOLLOW = 18; // how far off the line the finger may stray (the road is 15 wide)
 const HARD_ALONG = 0.75; // …moving within ~40° of the stroke's direction
 const HARD_END_GRACE = 6; // lifting this close to the end still finishes the stroke
+// Strict mode
+const STRICT_OFF = 22; // further than this from the road part-way → the stroke starts over
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
-const TraceBoard = ({ text, color, soundOn = true, hard = false, onComplete }) => {
+// level 1: progress is kept. 2 (hard): lifting part-way restarts the stroke.
+// 3 (strict): so does wandering off the road.
+const TraceBoard = ({ text, color, soundOn = true, level = 1, onComplete }) => {
+  const hard = level >= 2;
+  const strict = level >= 3;
   const follow = hard ? HARD_FOLLOW : FOLLOW;
   const alongMin = hard ? HARD_ALONG : ALONG;
   const { strokes, viewBox } = useMemo(() => buildTrace(text), [text]);
@@ -141,6 +150,23 @@ const TraceBoard = ({ text, color, soundOn = true, hard = false, onComplete }) =
     if (!s) return;
     const headPt = s.points[head];
     const away = dist(p, headPt);
+
+    // Strict: off the road with paint on the stroke → that stroke starts
+    // over. Measured against the rest of the stroke (from just behind the
+    // paint), so a finger running ahead ALONG the road is never punished.
+    if (strict && holdRef.current && head > 0 && !s.isDot) {
+      let off = Infinity;
+      for (let j = head; j < s.points.length; j++) off = Math.min(off, dist(p, s.points[j]));
+      for (let j = head - 1; j >= 0 && s.cum[head] - s.cum[j] <= 8; j--) off = Math.min(off, dist(p, s.points[j]));
+      if (off > STRICT_OFF) {
+        holdRef.current = false;
+        farRef.current = true; // back on the dot and settle there to start again
+        setTouching(false);
+        commit({ si, head: 0 });
+        pip(220, true);
+        return;
+      }
+    }
 
     if (!holdRef.current) {
       if (away > REGRAB) {
