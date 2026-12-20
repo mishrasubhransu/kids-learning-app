@@ -12,6 +12,7 @@ import {
   RESEND_COOLDOWN_S,
 } from '../lib/authConfig';
 import { detectInAppBrowser, externalBrowserUrl } from '../lib/inAppBrowser';
+import { useAppSetting } from '../lib/appSettings';
 import { useCountdown } from './parent/inviteCode';
 
 // Sign in / sign up. Three ways in:
@@ -76,7 +77,15 @@ const LoginPage = () => {
   const { t } = useBrowserLocale();
   // Read once per visit: where are we running?
   const [env] = useState(() => detectInAppBrowser());
-  const [step, setStep] = useState(env.inApp ? 'email' : 'methods'); // methods | email | code
+  // Email codes are an admin switch (/admin → App switches), off until the
+  // mail sender is set up. Off: Google (and Apple once enabled) only.
+  const [emailSetting, emailLoaded] = useAppSetting('email_sign_in');
+  const emailOn = emailSetting === true;
+  // methods | email | code, or 'auto' until the parent moves: inside
+  // Instagram & co. that's the email form (when on), elsewhere the methods
+  const [pickedStep, setStep] = useState('auto');
+  const step =
+    pickedStep !== 'auto' ? pickedStep : env.inApp && emailOn ? 'email' : 'methods';
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
@@ -377,15 +386,26 @@ const LoginPage = () => {
             </p>
           )}
 
-          {step === 'methods' && (
+          {pickedStep === 'auto' && env.inApp && !emailLoaded && (
+            <div className="flex justify-center py-6" aria-hidden="true">
+              <Loader2 size={28} className="animate-spin text-gray-400" />
+            </div>
+          )}
+
+          {step === 'methods' && !(pickedStep === 'auto' && env.inApp && !emailLoaded) && (
             <div className="space-y-3">
+              {env.inApp && inAppNote}
               {googleButton}
               {appleButton}
-              {divider}
-              <button type="button" onClick={chooseEmail} disabled={Boolean(busy)} className={BTN_OUTLINE}>
-                <Mail size={22} aria-hidden="true" className="shrink-0 text-indigo-600" />
-                {t('login.email')}
-              </button>
+              {emailOn && (
+                <>
+                  {divider}
+                  <button type="button" onClick={chooseEmail} disabled={Boolean(busy)} className={BTN_OUTLINE}>
+                    <Mail size={22} aria-hidden="true" className="shrink-0 text-indigo-600" />
+                    {t('login.email')}
+                  </button>
+                </>
+              )}
             </div>
           )}
 
