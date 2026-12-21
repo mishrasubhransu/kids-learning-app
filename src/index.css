@@ -16,6 +16,10 @@ html, body, #root {
 }
 
 * {
+  /* zoom off on EVERY element, not just html: touch-action only reaches up
+     to the nearest scroll container, and the screens scroll in their own
+     panels (elements that set touch-none keep it — a class beats *) */
+  touch-action: pan-x pan-y;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   -moz-user-select: none;

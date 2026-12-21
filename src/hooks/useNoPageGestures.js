@@ -1,14 +1,13 @@
 import { useEffect } from 'react';
 
-// While a tracing board is on screen, the page must never zoom or pan.
-// lib/blockPageZoom already stops a two-finger pinch app-wide, but a toddler
-// tracing with a flat finger can land a second contact a moment later (or
-// beside the board, where the page still allows panning), and the zoomed
-// page then slides around under the stroke. Here every browser gesture is
-// off: touch-action none on the whole document, every touch drag cancelled,
-// a second finger cancelled the moment it lands, iOS gesture events, double
-// taps, ctrl+wheel and the keyboard zoom keys (a wrist on the laptop).
-// Taps still work — buttons are clicks, the board is pointer events.
+// While a drag surface is on screen (tracing board, addition crates), the
+// page must hold completely still. Zoom is already off app-wide
+// (lib/blockPageZoom); this adds the PAN lock on top: touch-action none on
+// the whole document and every one-finger touch drag cancelled, so the page
+// never scrolls or slides under a stroke. It repeats the zoom blocks too
+// (second finger, iOS gesture events, double taps, ctrl+wheel, keyboard zoom
+// keys) — harmless doubled. Taps still work — buttons are clicks, the board
+// is pointer events.
 const LOCK_CLASS = 'no-page-gestures';
 
 export default function useNoPageGestures() {
