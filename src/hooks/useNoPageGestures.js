@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isPageZoomed } from '../lib/blockPageZoom';
 
 // While a drag surface is on screen (tracing board, addition crates), the
 // page must hold completely still. Zoom is already off app-wide
@@ -15,8 +16,10 @@ export default function useNoPageGestures() {
     const root = document.documentElement;
     root.classList.add(LOCK_CLASS);
 
+    // stands aside while the page is zoomed, so a pinch can undo it (see
+    // the escape hatch in lib/blockPageZoom)
     const cancel = (e) => {
-      if (e.cancelable) e.preventDefault();
+      if (e.cancelable && !isPageZoomed()) e.preventDefault();
     };
     const multiTouch = (e) => {
       if (e.touches.length > 1) cancel(e);

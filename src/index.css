@@ -36,6 +36,15 @@ html.no-page-gestures * {
   touch-action: none;
 }
 
+/* Escape hatch: the page somehow IS zoomed — lift every block so a pinch
+   can bring it back (lib/blockPageZoom adds/removes the class) */
+html.page-zoomed,
+html.page-zoomed body,
+html.page-zoomed #root,
+html.page-zoomed * {
+  touch-action: auto !important;
+}
+
 /* The kid-proofing above must not break typing fields (feedback textarea) */
 input, textarea {
   -webkit-user-select: text;
