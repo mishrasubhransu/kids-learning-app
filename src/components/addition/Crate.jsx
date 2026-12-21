@@ -159,6 +159,7 @@ const Crate = ({
   onCell,
   offset = 0,
   highlight = false,
+  wiggle, // index of a cell whose object wiggles (the idle hint)
   label,
   labelClassName = '',
   className = '',
@@ -195,7 +196,12 @@ const Crate = ({
               filter: state === 'ghost' ? 'grayscale(45%)' : undefined,
             }}
           >
-            {state !== 'empty' && <ObjectGlyph object={object} />}
+            {state !== 'empty' && (
+              <ObjectGlyph
+                object={object}
+                className={i === wiggle && state === 'solid' ? 'addition-wiggle' : ''}
+              />
+            )}
           </div>
         );
       })}

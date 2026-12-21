@@ -91,7 +91,7 @@ export default {
 
   // Addition
   'addition.upTo': 'Up to {n}',
-  'addition.hintAsk': 'Press the right arrow to count',
+  'addition.hintAsk': 'Drag them into the box, or press the right arrow',
   'addition.hintCounting': 'Counting…',
   'addition.hintDone': 'Press the right arrow for the next one',
 

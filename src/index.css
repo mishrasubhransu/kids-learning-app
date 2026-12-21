@@ -280,10 +280,73 @@ input, textarea {
   animation: addition-sparkle 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Dragging: the answer crate glows bright once the object in the hand is
+   close enough to be pulled in (no size change — cells stay measurable) */
+.addition-crate-near {
+  filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.95));
+}
+
+/* An object let go mid-air bobs where it was left */
+@keyframes addition-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8%); }
+}
+
+.addition-bob {
+  animation: addition-bob 2.4s ease-in-out infinite;
+}
+
+/* The idle hint: the next object wiggles, dots march toward its answer
+   cell, a ring pulses on the target */
+@keyframes addition-wiggle {
+  0%, 55%, 100% { transform: rotate(0) translateY(0); }
+  10% { transform: rotate(-12deg) translateY(-8%); }
+  22% { transform: rotate(10deg) translateY(-12%); }
+  34% { transform: rotate(-6deg) translateY(-4%); }
+  45% { transform: rotate(3deg) translateY(0); }
+}
+
+.addition-wiggle {
+  display: inline-block;
+  animation: addition-wiggle 1.4s ease-in-out infinite;
+}
+
+@keyframes addition-hint-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.addition-hint {
+  animation: addition-hint-in 0.5s ease-out both;
+}
+
+@keyframes addition-hint-dots {
+  to { stroke-dashoffset: -16.1; }
+}
+
+.addition-hint-dots {
+  animation: addition-hint-dots 0.5s linear infinite;
+}
+
+@keyframes addition-hint-ring {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.addition-hint-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: addition-hint-ring 1.2s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .addition-pop-in,
   .addition-crate-glow,
-  .addition-sparkle {
+  .addition-sparkle,
+  .addition-bob,
+  .addition-wiggle,
+  .addition-hint-dots,
+  .addition-hint-ring {
     animation: none;
   }
 }

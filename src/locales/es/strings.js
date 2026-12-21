@@ -85,7 +85,7 @@ export default {
 
   // Addition
   'addition.upTo': 'Hasta {n}',
-  'addition.hintAsk': 'Presiona la flecha derecha para contar',
+  'addition.hintAsk': 'Arrástralos a la caja o presiona la flecha derecha',
   'addition.hintCounting': 'Contando…',
   'addition.hintDone': 'Presiona la flecha derecha para la siguiente',
 

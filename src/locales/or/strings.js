@@ -82,7 +82,7 @@ export default {
 
   // Addition
   'addition.upTo': '{n} ପର୍ଯ୍ୟନ୍ତ',
-  'addition.hintAsk': 'ଗଣିବାକୁ → ଦବାଅ',
+  'addition.hintAsk': 'ବାକ୍ସକୁ ଟାଣି ଆଣ, କିମ୍ବା → ଦବାଅ',
   'addition.hintCounting': 'ଗଣୁଛୁ…',
   'addition.hintDone': 'ପରବର୍ତ୍ତୀ ପାଇଁ → ଦବାଅ',
 

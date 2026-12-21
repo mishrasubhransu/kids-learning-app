@@ -81,7 +81,7 @@ export default {
 
   // Addition
   'addition.upTo': '最多到 {n}',
-  'addition.hintAsk': '按右箭头开始数',
+  'addition.hintAsk': '把它们拖进箱子，或按右箭头',
   'addition.hintCounting': '数一数…',
   'addition.hintDone': '按右箭头看下一题',
 
